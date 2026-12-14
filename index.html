@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kainlee Reunion 2027</title>
+<meta name="claude:search" content="Kainlee Reunion 2027, 01 to 03 January 2027: programme, guest RSVP form, organiser guest list with WhatsApp invitations, and a live attendance dashboard.">
+<style>
+  :root {
+    --bg: #0b0b0b; --panel: #151513; --panel2: #1d1c19; --line: #2e2c26;
+    --text: #f3efe4; --muted: #b3ab98; --gold: #d4af37; --gold2: #f0d27a;
+    --onGold: #141008; --ok: #7fc98a; --warn: #e6b450; --bad: #e57b6f;
+  }
+  [data-theme="light"] {
+    --bg: #faf6ec; --panel: #ffffff; --panel2: #f3ecdb; --line: #e2d8c1;
+    --text: #1d1a12; --muted: #6b6250; --gold: #9a7a14; --gold2: #7d6210;
+    --onGold: #fffaf0; --ok: #2f7d3b; --warn: #8a5d00; --bad: #a83a2e;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #faf6ec; --panel: #ffffff; --panel2: #f3ecdb; --line: #e2d8c1;
+      --text: #1d1a12; --muted: #6b6250; --gold: #9a7a14; --gold2: #7d6210;
+      --onGold: #fffaf0; --ok: #2f7d3b; --warn: #8a5d00; --bad: #a83a2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  a { color: var(--gold2); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; cursor: pointer; background: none; border: 0; color: var(--text); font-size: 16px; padding: 0; }
+  .brand .spark { color: var(--gold); font-size: 20px; }
+  .linkbtn { background: none; border: 0; color: var(--gold2); font: inherit; cursor: pointer; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font: 600 15px/1.2 inherit; font-family: inherit; cursor: pointer; border: 1px solid var(--gold); text-decoration: none; min-height: 44px; }
+  .btn.gold { background: var(--gold); color: var(--onGold); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn.small { padding: 7px 14px; min-height: 36px; font-size: 14px; }
+  .btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn:focus-visible, .linkbtn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+
+  .hero { padding: 64px 0 40px; }
+  .eyebrow { color: var(--gold2); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(40px, 8vw, 76px); line-height: 1.04; margin: 14px 0 18px; }
+  h1 em { color: var(--gold); font-style: italic; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 0 28px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  section.block { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 32px; margin: 0 0 20px; }
+  h3 { margin: 0 0 8px; font-size: 17px; }
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .day h3 { color: var(--gold2); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+  .day .date { font-family: Georgia, serif; font-size: 22px; margin-bottom: 10px; }
+  .ev { padding: 10px 0; border-top: 1px solid var(--line); }
+  .ev:first-of-type { border-top: 0; }
+  .ev .when { color: var(--muted); font-size: 13px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .features p, .muted { color: var(--muted); margin: 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 24px 0 40px; margin-top: 24px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* forms */
+  label { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  input[type=text], input[type=tel], textarea, select {
+    width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px; font: inherit; min-height: 44px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  .field { margin-bottom: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; }
+  .checks { display: grid; gap: 8px; }
+  .checks label { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: 15px; margin: 0; }
+  .checks input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--gold); }
+  .evrow { display: grid; grid-template-columns: 1fr 170px; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .evrow:first-child { border-top: 0; }
+  @media (max-width: 520px) { .evrow { grid-template-columns: 1fr; } }
+  .note { font-size: 14px; color: var(--muted); }
+  .status { min-height: 22px; font-size: 14px; margin-top: 10px; }
+  .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+  pre.msg { white-space: pre-wrap; word-break: break-word; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0 0 12px; }
+
+  /* desk */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 24px 0 20px; }
+  .tab { background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; }
+  .tab[aria-selected="true"] { background: var(--gold); color: var(--onGold); border-color: var(--gold); font-weight: 600; }
+  .glist { display: grid; gap: 10px; }
+  .gitem { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
+  .gitem .name { font-weight: 600; }
+  .gitem .meta { color: var(--muted); font-size: 14px; }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); margin-left: 8px; vertical-align: 2px; }
+  .pill.ok { color: var(--ok); border-color: var(--ok); }
+  .pill.wait { color: var(--warn); border-color: var(--warn); }
+  .pill.no { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  @media (max-width: 620px) { .gitem { grid-template-columns: 1fr; } .actions { justify-content: flex-start; } }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat .num { font-family: Georgia, serif; font-size: 36px; line-height: 1.1; color: var(--gold2); font-variant-numeric: tabular-nums; }
+  .stat .lbl { color: var(--muted); font-size: 14px; }
+  table.dash { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.dash th, table.dash td { text-align: left; padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.dash th { color: var(--muted); font-weight: 500; font-size: 13px; border-top: 0; }
+  table.dash td.n { text-align: right; } table.dash th.n { text-align: right; }
+  .bar { height: 6px; background: var(--panel2); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--gold); }
+  .empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" id="goHome" type="button"><span class="spark" aria-hidden="true">✦</span> Kainlee Reunion 2027</button>
+    <button class="linkbtn" id="goDesk" type="button">Organiser desk</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div id="viewHome">
+    <div class="wrap hero">
+      <div class="eyebrow">01 – 03 January 2027 · Three-day homecoming</div>
+      <h1><em>Kainlee</em> Reunion 2027</h1>
+      <p class="lead">Send each guest a warm personal greeting with their private RSVP link, and watch attendance for every event of the programme fill up.</p>
+      <div class="row">
+        <button class="btn gold" id="homeRsvp" type="button">Reply to your invitation</button>
+        <a class="btn ghost" href="#how" id="howLink">How it works →</a>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <h2>The programme</h2>
+        <div class="days" id="programme"></div>
+      </div>
+    </section>
+    <section class="block" id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <div class="features">
+          <div class="card"><h3>Private organiser desk</h3><p>Add, edit and remove guests. Only the organiser sees the guest list and the replies.</p></div>
+          <div class="card"><h3>One-tap WhatsApp share</h3><p>Each guest gets a personal greeting with their own RSVP link. You can change the wording.</p></div>
+          <div class="card"><h3>Programme dashboard</h3><p>Attending, vehicles, guest rooms and food, counted for every event as replies come in.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GUEST RSVP -->
+  <div id="viewRsvp" hidden>
+    <div class="wrap hero" style="padding-top:40px">
+      <div class="eyebrow">01 – 03 January 2027 · Your RSVP</div>
+      <h1 class="serif" style="font-size:clamp(34px,6vw,56px)" id="rsvpTitle">You're invited</h1>
+      <p class="lead" id="rsvpLead">Tell us which events you'll join. When you finish, your reply opens in WhatsApp, ready to send to the organiser.</p>
+      <div class="card">
+        <form id="rsvpForm" novalidate></form>
+      </div>
+      <div class="card" id="rsvpDone" hidden style="margin-top:16px">
+        <h3>Your reply is ready</h3>
+        <p class="muted" style="margin-bottom:12px">Send it to the organiser on WhatsApp. If WhatsApp didn't open, copy the text below and paste it into your chat with the organiser.</p>
+        <pre class="msg" id="rsvpMsg"></pre>
+        <div class="row">
+          <a class="btn gold" id="rsvpWa" target="_blank" rel="noopener">Open WhatsApp</a>
+          <button class="btn ghost" id="rsvpCopy" type="button">Copy reply</button>
+        </div>
+        <div class="status" id="rsvpCopyStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANISER DESK -->
+  <div id="viewDesk" hidden>
+    <div class="wrap" style="padding-top:32px">
+      <div class="eyebrow">Organiser desk</div>
+      <h2 style="margin-top:8px">Guests, replies and the programme count</h2>
+      <div id="deskGate" class="card"><p class="muted" id="deskGateText">Opening the desk…</p></div>
+      <div id="deskBody" hidden>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-tab="dash" aria-selected="true" type="button">Dashboard</button>
+          <button class="tab" role="tab" data-tab="guests" aria-selected="false" type="button">Guests</button>
+          <button class="tab" role="tab" data-tab="replies" aria-selected="false" type="button">Add a reply</button>
+          <button class="tab" role="tab" data-tab="greeting" aria-selected="false" type="button">Greeting</button>
+        </div>
+
+        <div data-panel="dash">
+          <div class="stats" id="stats"></div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>Attendance by event</h3>
+            <table class="dash" id="dashTable"></table>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>Waiting for a reply</h3>
+            <div id="pendingList" class="muted"></div>
+          </div>
+          <div class="card">
+            <h3>Food and notes from guests</h3>
+            <div id="notesList" class="muted"></div>
+          </div>
+        </div>
+
+        <div data-panel="guests" hidden>
+          <div class="card" style="margin-bottom:16px">
+            <h3 id="gFormTitle">Add a guest</h3>
+            <form id="guestForm" novalidate>
+              <div class="grid2">
+                <div class="field"><label for="gName">Name</label><input type="text" id="gName" autocomplete="off" required></div>
+                <div class="field"><label for="gRank">Rank or appointment (optional)</label><input type="text" id="gRank" autocomplete="off"></div>
+                <div class="field"><label for="gPhone">WhatsApp number with country code (optional)</label><input type="tel" id="gPhone" placeholder="+91 98xxxxxxxx" autocomplete="off"></div>
+              </div>
+              <div class="field">
+                <label>Invited to</label>
+                <div class="checks" id="gEvents"></div>
+              </div>
+              <div class="row">
+                <button class="btn gold" type="submit" id="gSave">Add guest</button>
+                <button class="btn ghost" type="button" id="gCancel" hidden>Cancel edit</button>
+              </div>
+              <div class="status" id="gStatus" role="status"></div>
+            </form>
+          </div>
+          <div class="field" style="max-width:360px"><label for="gSearch">Find a guest</label><input type="text" id="gSearch" autocomplete="off"></div>
+          <div class="glist" id="guestList"></div>
+        </div>
+
+        <div data-panel="replies" hidden>
+          <div class="card" style="margin-bottom:16px">
+            <h3>Paste a reply from WhatsApp</h3>
+            <p class="note" style="margin-bottom:10px">Guests send their RSVP to you on WhatsApp. Paste the whole message here and it's matched to the guest.</p>
+            <div class="field"><label for="pasteBox" class="sr">Pasted reply</label><textarea id="pasteBox" placeholder="Paste the guest's WhatsApp reply here"></textarea></div>
+            <button class="btn gold" type="button" id="pasteRead">Read reply</button>
+            <div class="status" id="pasteStatus" role="status"></div>
+          </div>
+          <div class="card">
+            <h3>Reply for a guest</h3>
+            <div class="field" style="max-width:420px"><label for="replyGuest">Guest</label><select id="replyGuest"></select></div>
+            <form id="replyForm" novalidate></form>
+          </div>
+        </div>
+
+        <div data-panel="greeting" hidden>
+          <div class="card">
+            <h3>Greeting sent with each RSVP link</h3>
+            <p class="note" style="margin-bottom:12px">{name} becomes the guest's name, and {link} becomes their personal RSVP link.</p>
+            <div class="field"><label for="tTemplate">Greeting</label><textarea id="tTemplate" style="min-height:200px"></textarea></div>
+            <div class="grid2">
+              <div class="field"><label for="tSign">Signed by</label><input type="text" id="tSign" autocomplete="off"></div>
+              <div class="field"><label for="tLink">Link to this page, as guests open it</label><input type="text" id="tLink" autocomplete="off" placeholder="https://"></div>
+            </div>
+            <p class="note" style="margin-bottom:12px">Guests open the page from this link, so it should be the link you get when you share this page with anyone who has the link.</p>
+            <button class="btn gold" type="button" id="tSave">Save greeting</button>
+            <div class="status" id="tStatus" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Kainlee Reunion 2027 · 01 – 03 January 2027</span><span>Hosted with love</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Programme ----------
+  var DAYS = [
+    { day: "Day 1", date: "Friday, 1 January", events: [
+      { id: "d1dinner", title: "Dinner at Gorkha House", when: "Evening", short: "Gorkha House dinner (Fri)" } ] },
+    { day: "Day 2", date: "Saturday, 2 January", events: [
+      { id: "d2sammelan", title: "Raising Day Spl Sainik Sammelan & Visit Quarter Guard", when: "Forenoon", short: "Sainik Sammelan & Quarter Guard (Sat)" },
+      { id: "d2mess", title: "Raising Day Dinner at Officers Mess", when: "Evening", short: "Officers Mess dinner (Sat)" },
+      { id: "d2jco", title: "Reunion Dinner for JCO / ORs", when: "Evening", short: "JCO / ORs dinner (Sat)" } ] },
+    { day: "Day 3", date: "Sunday, 3 January", events: [
+      { id: "d3barakhana", title: "Reunion Barakhana (Lunch)", when: "Afternoon", short: "Barakhana lunch (Sun)" } ] }
+  ];
+  var EVENTS = [];
+  DAYS.forEach(function (d) { d.events.forEach(function (e) { EVENTS.push(e); }); });
+  var FOOD = [["", "Choose"], ["nonveg", "Non-veg"], ["veg", "Veg"], ["mixed", "Some veg, some non-veg"], ["other", "Other (say in the note)"]];
+  var FOOD_LABEL = {}; FOOD.forEach(function (f) { FOOD_LABEL[f[0]] = f[1]; });
+  var CODE_TAG = "KR27";
+
+  var DEFAULT_TEMPLATE = "Dear {name},\n\nWith great joy we invite you to the Kainlee Reunion 2027, our three-day homecoming from 01 to 03 January 2027.\n\nPlease tell us which events you will join, and whether you need a guest room, using your personal link:\n{link}\n\nWe look forward to welcoming you home.\n\nWarm regards,\n{sign}";
+
+  // ---------- Small helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "text") el.textContent = v;
+      else if (k === "class") el.className = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    });
+    (kids || []).forEach(function (c) { if (c != null) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function setStatus(el, text, kind) { el.textContent = text || ""; el.className = "status" + (kind ? " " + kind : ""); }
+  function newId() { var s = ""; var a = "abcdefghjkmnpqrstuvwxyz23456789"; for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  function digits(p) { return String(p || "").replace(/[^0-9]/g, ""); }
+  function b64urlEncode(str) {
+    var bytes = new TextEncoder().encode(str); var bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlDecode(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    var bin = atob(s); var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function waLink(phone, text) {
+    var d = digits(phone);
+    return "https://wa.me/" + (d ? d : "") + "?text=" + encodeURIComponent(text);
+  }
+  function copyText(text, statusEl) {
+    function fallback() {
+      var ta = h("textarea", { style: "position:fixed;left:-9999px;top:0" }); ta.value = text;
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      setStatus(statusEl, ok ? "Copied." : "Couldn't copy here. Select the text and copy it.", ok ? "ok" : "bad");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { setStatus(statusEl, "Copied.", "ok"); }, fallback);
+    } else fallback();
+  }
+  function guestLabel(g) { return (g.rank ? g.rank + " " : "") + (g.name || "Guest"); }
+
+  // ---------- Programme on the home page ----------
+  (function renderProgramme() {
+    var box = $("programme");
+    DAYS.forEach(function (d) {
+      var card = h("div", { class: "card day" }, [h("h3", { text: d.day }), h("div", { class: "date", text: d.date })]);
+      d.events.forEach(function (e) {
+        card.appendChild(h("div", { class: "ev" }, [h("div", { text: e.title }), h("div", { class: "when", text: e.when })]));
+      });
+      box.appendChild(card);
+    });
+  })();
+
+  // ---------- The RSVP form (shared by guests and the organiser) ----------
+  function buildReplyForm(form, opts) {
+    // opts: { eventIds, name, nameEditable, initial, submitLabel, onSubmit }
+    clear(form);
+    var init = opts.initial || {};
+    var counts = init.events || {};
+    var evIds = opts.eventIds && opts.eventIds.length ? opts.eventIds : EVENTS.map(function (e) { return e.id; });
+    var nameInput = null;
+    if (opts.nameEditable) {
+      nameInput = h("input", { type: "text", id: form.id + "Name", autocomplete: "name" });
+      nameInput.value = opts.name || "";
+      form.appendChild(h("div", { class: "field" }, [h("label", { for: form.id + "Name", text: "Your name and rank" }), nameInput]));
+    }
+    form.appendChild(h("h3", { text: "Which events will you attend?" }));
+    var evBox = h("div", { style: "margin-bottom:14px" });
+    var selects = {};
+    EVENTS.forEach(function (e) {
+      if (evIds.indexOf(e.id) < 0) return;
+      var sel = h("select", { id: form.id + "_" + e.id, "aria-label": e.title });
+      var opt0 = h("option", { value: "0", text: "Not attending" }); sel.appendChild(opt0);
+      for (var n = 1; n <= 10; n++) sel.appendChild(h("option", { value: String(n), text: n === 1 ? "1 person" : n + " people" }));
+      sel.value = String(counts[e.id] || 0);
+      selects[e.id] = sel;
+      evBox.appendChild(h("div", { class: "evrow" }, [
+        h("div", null, [h("div", { text: e.title }), h("div", { class: "note", text: dayOf(e.id) + " · " + e.when })]), sel ]));
+    });
+    form.appendChild(evBox);
+
+    function numSelect(id, label, max, noneText, val) {
+      var sel = h("select", { id: form.id + id });
+      sel.appendChild(h("option", { value: "0", text: noneText }));
+      for (var n = 1; n <= max; n++) sel.appendChild(h("option", { value: String(n), text: String(n) }));
+      sel.value = String(val || 0);
+      return { sel: sel, wrap: h("div", { class: "field" }, [h("label", { for: form.id + id, text: label }), sel]) };
+    }
+    var veh = numSelect("Veh", "Coming in your own vehicle? How many vehicles", 5, "No vehicle", init.vehicles);
+    var room = numSelect("Room", "Do you need a guest room? How many rooms", 5, "No room needed", init.rooms);
+    var food = h("select", { id: form.id + "Food" });
+    FOOD.forEach(function (f) { food.appendChild(h("option", { value: f[0], text: f[1] })); });
+    food.value = init.food || "";
+    var note = h("textarea", { id: form.id + "Note", style: "min-height:80px" }); note.value = init.note || "";
+    form.appendChild(h("div", { class: "grid2" }, [veh.wrap, room.wrap,
+      h("div", { class: "field" }, [h("label", { for: form.id + "Food", text: "Food" }), food])]));
+    form.appendChild(h("div", { class: "field" }, [h("label", { for: form.id + "Note", text: "Anything else we should know (food needs, arrival day, who is coming)" }), note]));
+    var status = h("div", { class: "status", role: "status" });
+    var submit = h("button", { class: "btn gold", type: "submit", text: opts.submitLabel || "Save" });
+    form.appendChild(submit); form.appendChild(status);
+
+    form.onsubmit = function (ev) {
+      ev.preventDefault();
+      var data = { events: {}, vehicles: +veh.sel.value, rooms: +room.sel.value, food: food.value, note: note.value.trim().slice(0, 600) };
+      Object.keys(selects).forEach(function (k) { data.events[k] = +selects[k].value; });
+      if (nameInput) {
+        data.name = nameInput.value.trim().slice(0, 120);
+        if (!data.name) { setStatus(status, "Please add your name so the organiser knows who is replying.", "bad"); nameInput.focus(); return; }
+      }
+      opts.onSubmit(data, status, submit);
+    };
+    return form;
+  }
+  function dayOf(eid) { for (var i = 0; i < DAYS.length; i++) for (var j = 0; j < DAYS[i].events.length; j++) if (DAYS[i].events[j].id === eid) return DAYS[i].date; return ""; }
+
+  // Reply text the guest sends on WhatsApp, with a short code the organiser desk can read back.
+  function replyText(guestId, data) {
+    var lines = ["RSVP · Kainlee Reunion 2027", "Name: " + data.name, ""];
+    var code = [];
+    EVENTS.forEach(function (e) {
+      if (!(e.id in data.events)) return;
+      var n = data.events[e.id];
+      lines.push(e.short + ": " + (n ? "Yes, " + n + (n === 1 ? " person" : " people") : "Not attending"));
+      code.push(e.id + "." + n);
+    });
+    lines.push("");
+    lines.push("Own vehicle: " + (data.vehicles ? data.vehicles : "No"));
+    lines.push("Guest room: " + (data.rooms ? data.rooms + (data.rooms === 1 ? " room" : " rooms") : "Not needed"));
+    if (data.food) lines.push("Food: " + FOOD_LABEL[data.food]);
+    if (data.note) lines.push("Note: " + data.note);
+    var tag = "[" + CODE_TAG + "|g=" + (guestId || "") + "|e=" + code.join(",") + "|v=" + data.vehicles + "|r=" + data.rooms + "|f=" + (data.food || "") +
+      "|n=" + encodeURIComponent(data.name) + "|m=" + encodeURIComponent(data.note || "") + "]";
+    lines.push(""); lines.push(tag);
+    return lines.join("\n");
+  }
+  function parseReply(text) {
+    var m = String(text).match(/\[KR27\|([^\]\s]*)\]/);
+    if (!m) return null;
+    var parts = {};
+    m[1].split("|").forEach(function (p) { var i = p.indexOf("="); if (i > 0) parts[p.slice(0, i)] = p.slice(i + 1); });
+    var data = { events: {}, vehicles: Math.max(0, Math.min(50, parseInt(parts.v, 10) || 0)), rooms: Math.max(0, Math.min(50, parseInt(parts.r, 10) || 0)), food: FOOD_LABEL[parts.f] ? parts.f : "", note: "", name: "" };
+    try { data.note = decodeURIComponent(parts.m || "").slice(0, 600); } catch (e) {}
+    try { data.name = decodeURIComponent(parts.n || "").slice(0, 120); } catch (e) {}
+    (parts.e || "").split(",").forEach(function (pair) {
+      var k = pair.split(".")[0], v = parseInt(pair.split(".")[1], 10) || 0;
+      if (EVENTS.some(function (e) { return e.id === k; })) data.events[k] = Math.max(0, Math.min(50, v));
+    });
+    return { guestId: (parts.g || "").replace(/[^a-z0-9]/g, "").slice(0, 12), data: data };
+  }
+
+  // ---------- Guest view ----------
+  function readInvite() {
+    var raw = "";
+    var hash = location.hash || "";
+    if (hash.indexOf("#rsvp/") === 0) raw = hash.slice(6);
+    else { try { raw = new URLSearchParams(location.search).get("rsvp") || ""; } catch (e) {} }
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(b64urlDecode(raw));
+      return { g: String(o.g || "").replace(/[^a-z0-9]/g, "").slice(0, 12), n: String(o.n || "").slice(0, 120), e: Array.isArray(o.e) ? o.e.map(String) : null };
+    } catch (e) { return { g: "", n: "", e: null }; }
+  }
+  function showRsvp(invite) {
+    showView("rsvp");
+    invite = invite || { g: "", n: "", e: null };
+    $("rsvpTitle").textContent = invite.n ? "Dear " + invite.n + "," : "You're invited";
+    $("rsvpDone").hidden = true;
+    $("rsvpForm").hidden = false;
+    buildReplyForm($("rsvpForm"), {
+      eventIds: invite.e, name: invite.n, nameEditable: true, submitLabel: "Send my reply on WhatsApp",
+      onSubmit: function (data, status) {
+        var text = replyText(invite.g, data);
+        $("rsvpMsg").textContent = text;
+        $("rsvpWa").href = waLink("", text);
+        setStatus($("rsvpCopyStatus"), "");
+        $("rsvpDone").hidden = false;
+        setStatus(status, "Your reply is ready below.", "ok");
+        try { window.open($("rsvpWa").href, "_blank", "noopener"); } catch (e) {}
+        $("rsvpDone").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+  $("rsvpCopy").addEventListener("click", function () { copyText($("rsvpMsg").textContent, $("rsvpCopyStatus")); });
+
+  // ---------- Views ----------
+  function showView(name) {
+    $("viewHome").hidden = name !== "home";
+    $("viewRsvp").hidden = name !== "rsvp";
+    $("viewDesk").hidden = name !== "desk";
+    window.scrollTo(0, 0);
+  }
+  $("goHome").addEventListener("click", function () { showView("home"); });
+  $("homeRsvp").addEventListener("click", function () { showRsvp(readInvite()); });
+  $("howLink").addEventListener("click", function (e) { e.preventDefault(); $("how").scrollIntoView({ behavior: "smooth" }); });
+  $("goDesk").addEventListener("click", function () { showView("desk"); openDesk(); });
+
+  // ---------- Organiser desk ----------
+  var state = { guests: {}, rsvps: {}, settings: null, db: null, started: false, editing: null };
+
+  function openDesk() {
+    if (state.started) return;
+    state.started = true;
+    var gateText = $("deskGateText");
+    if (!window.claude || !window.claude.use) { gateText.textContent = "The desk opens inside Claude, signed in as the organiser."; state.started = false; return; }
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
+      var db = res[0], user = res[1];
+      if (!db) { gateText.textContent = "Sign in to Claude as the organiser to open the desk."; state.started = false; return; }
+      var check = user ? Promise.all([user.isOwner().catch(function () { return false; }), user.canEdit().catch(function () { return false; })]) : Promise.resolve([null, null]);
+      check.then(function (r) {
+        if (r[0] === false && r[1] === false) { gateText.textContent = "Only the organiser can open the desk. If you are a guest, use the reply button on the main page."; state.started = false; return; }
+        state.db = db;
+        startListening(db);
+      });
+    });
+  }
+
+  function startListening(db) {
+    var gateText = $("deskGateText");
+    var got = { guests: false, rsvps: false, settings: false };
+    var timer = setTimeout(function () {
+      if (!(got.guests && got.rsvps && got.settings)) gateText.textContent = "The guest list is taking a while to load. Check your connection; it will appear here as soon as it arrives.";
+    }, 10000);
+    function ready() {
+      if (got.guests && got.rsvps && got.settings) {
+        clearTimeout(timer);
+        $("deskGate").hidden = true; $("deskBody").hidden = false;
+        renderAll();
+      }
+    }
+    function fail(err) {
+      clearTimeout(timer);
+      gateText.textContent = "The desk couldn't load the guest list (" + ((err && err.message) || "no access") + "). Only the organiser can open it.";
+    }
+    db.collection("guests").onSnapshot(function (snap) {
+      var next = {};
+      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.id) next[v.id] = v; });
+      state.guests = next; got.guests = true; ready(); if (!$("deskBody").hidden) renderAll();
+    }, fail);
+    db.collection("rsvps").onSnapshot(function (snap) {
+      var next = {};
+      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.guestId) next[v.guestId] = v; });
+      state.rsvps = next; got.rsvps = true; ready(); if (!$("deskBody").hidden) renderAll();
+    }, fail);
+    db.doc("settings/main").onSnapshot(function (snap) {
+      state.settings = snap.exists ? snap.data() : null;
+      if (!snap.exists && snap.metadata && snap.metadata.fromCache) return; // wait for the server
+      got.settings = true; ready(); renderGreeting();
+    }, fail);
+  }
+
+  // tabs
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
+    t.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-panel]"), function (p) { p.hidden = p.getAttribute("data-panel") !== t.getAttribute("data-tab"); });
+    });
+  });
+
+  function sortedGuests() {
+    return Object.keys(state.guests).map(function (k) { return state.guests[k]; })
+      .sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
+  }
+  function settings() {
+    var s = state.settings || {};
+    return { template: s.template || DEFAULT_TEMPLATE, sign: s.sign || "The Reunion Committee", link: s.link || "" };
+  }
+  function inviteLink(g) {
+    var base = settings().link.replace(/#.*$/, "");
+    var payload = b64urlEncode(JSON.stringify({ g: g.id, n: guestLabel(g), e: g.events }));
+    return base ? base + "#rsvp/" + payload : "";
+  }
+  function greetingFor(g) {
+    var s = settings();
+    var link = inviteLink(g) || "(add the page link on the Greeting tab)";
+    return s.template.split("{name}").join(guestLabel(g)).split("{link}").join(link).split("{sign}").join(s.sign);
+  }
+
+  function renderAll() { renderEventChecks(); renderGuests(); renderDash(); renderReplyGuestSelect(); }
+
+  // --- Guests tab ---
+  function renderEventChecks() {
+    var box = $("gEvents");
+    if (box.childNodes.length) return;
+    EVENTS.forEach(function (e) {
+      var cb = h("input", { type: "checkbox", value: e.id, checked: true });
+      box.appendChild(h("label", null, [cb, h("span", null, [e.title + " ", h("span", { class: "note", text: "· " + dayOf(e.id) })])]));
+    });
+  }
+  function formEvents() {
+    return Array.prototype.filter.call($("gEvents").querySelectorAll("input"), function (i) { return i.checked; }).map(function (i) { return i.value; });
+  }
+  function resetGuestForm() {
+    state.editing = null;
+    $("gName").value = ""; $("gRank").value = ""; $("gPhone").value = "";
+    Array.prototype.forEach.call($("gEvents").querySelectorAll("input"), function (i) { i.checked = true; });
+    $("gFormTitle").textContent = "Add a guest"; $("gSave").textContent = "Add guest"; $("gCancel").hidden = true;
+  }
+  $("gCancel").addEventListener("click", function () { resetGuestForm(); setStatus($("gStatus"), ""); });
+  $("guestForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var st = $("gStatus");
+    var name = $("gName").value.trim().slice(0, 120);
+    if (!name) { setStatus(st, "Add the guest's name first.", "bad"); $("gName").focus(); return; }
+    var evs = formEvents();
+    if (!evs.length) { setStatus(st, "Tick at least one event.", "bad"); return; }
+    var existing = state.editing && state.guests[state.editing];
+    var g = { id: existing ? existing.id : newId(), name: name, rank: $("gRank").value.trim().slice(0, 60), phone: $("gPhone").value.trim().slice(0, 30), events: evs,
+      added: existing ? existing.added || Date.now() : Date.now(), updated: Date.now() };
+    $("gSave").disabled = true;
+    state.db.doc("guests/" + g.id).set(g).then(function () {
+      setStatus(st, (existing ? "Saved changes for " : "Added ") + name + ".", "ok");
+      resetGuestForm();
+    }, function (err) { setStatus(st, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
+      .then(function () { $("gSave").disabled = false; });
+  });
+  $("gSearch").addEventListener("input", function () { renderGuests(); });
+
+  function renderGuests() {
+    var list = $("guestList"); clear(list);
+    var q = $("gSearch").value.trim().toLowerCase();
+    var gs = sortedGuests().filter(function (g) { return !q || guestLabel(g).toLowerCase().indexOf(q) >= 0; });
+    if (!gs.length) { list.appendChild(h("div", { class: "card empty", text: q ? "No guest matches that name." : "No guests yet. Add your first guest above." })); return; }
+    gs.forEach(function (g) {
+      var r = state.rsvps[g.id];
+      var pill = r ? h("span", { class: "pill ok", text: "Replied" }) : h("span", { class: "pill wait", text: "Waiting" });
+      var evNames = (g.events || []).map(function (id) { var e = EVENTS.filter(function (x) { return x.id === id; })[0]; return e ? e.short : ""; }).filter(Boolean);
+      var status = h("div", { class: "status", role: "status" });
+      var msgBox = h("div", { hidden: true, style: "grid-column:1/-1" });
+      var row = h("div", { class: "card gitem" }, [
+        h("div", null, [h("div", { class: "name" }, [guestLabel(g), pill]),
+          h("div", { class: "meta", text: (g.phone ? g.phone + " · " : "") + evNames.length + " of " + EVENTS.length + " events" })]),
+        h("div", { class: "actions" }, [
+          h("button", { class: "btn gold small", type: "button", text: "Share on WhatsApp", onclick: function () {
+            if (!settings().link) { setStatus(status, "Add the page link on the Greeting tab first, so the message carries the guest's RSVP link.", "bad"); return; }
+            var text = greetingFor(g);
+            clear(msgBox);
+            var a = h("a", { class: "btn gold small", href: waLink(g.phone, text), target: "_blank", rel: "noopener", text: "Open in WhatsApp" });
+            msgBox.appendChild(h("pre", { class: "msg", text: text }));
+            msgBox.appendChild(h("div", { class: "row" }, [a, h("button", { class: "btn ghost small", type: "button", text: "Copy message", onclick: function () { copyText(text, status); } })]));
+            msgBox.hidden = false;
+            try { window.open(a.href, "_blank", "noopener"); } catch (e) {}
+          } }),
+          h("button", { class: "btn ghost small", type: "button", text: "Edit", onclick: function () {
+            state.editing = g.id;
+            $("gName").value = g.name || ""; $("gRank").value = g.rank || ""; $("gPhone").value = g.phone || "";
+            Array.prototype.forEach.call($("gEvents").querySelectorAll("input"), function (i) { i.checked = (g.events || []).indexOf(i.value) >= 0; });
+            $("gFormTitle").textContent = "Edit " + guestLabel(g); $("gSave").textContent = "Save changes"; $("gCancel").hidden = false;
+            $("guestForm").scrollIntoView({ behavior: "smooth" }); $("gName").focus();
+          } }),
+          h("button", { class: "btn danger small", type: "button", text: "Remove", onclick: function (ev) {
+            var btn = ev.currentTarget;
+            if (btn.getAttribute("data-armed") !== "1") { btn.setAttribute("data-armed", "1"); btn.textContent = "Tap again to remove"; setTimeout(function () { btn.removeAttribute("data-armed"); btn.textContent = "Remove"; }, 4000); return; }
+            btn.disabled = true;
+            Promise.all([state.db.doc("guests/" + g.id).delete(), r ? state.db.doc("rsvps/" + g.id).delete() : Promise.resolve()])
+              .catch(function (err) { btn.disabled = false; setStatus(status, "Couldn't remove: " + ((err && err.message) || "try again"), "bad"); });
+          } })
+        ]),
+        msgBox, h("div", { style: "grid-column:1/-1" }, [status])
+      ]);
+      list.appendChild(row);
+    });
+  }
+
+  // --- Dashboard ---
+  function renderDash() {
+    var gs = sortedGuests();
+    var replied = gs.filter(function (g) { return state.rsvps[g.id]; });
+    var vehicles = 0, rooms = 0;
+    replied.forEach(function (g) { var r = state.rsvps[g.id]; vehicles += r.vehicles || 0; rooms += r.rooms || 0; });
+    var stats = $("stats"); clear(stats);
+    [[gs.length, "Guests invited"], [replied.length, "Replied"], [vehicles, "Vehicles coming"], [rooms, "Guest rooms needed"]].forEach(function (s) {
+      stats.appendChild(h("div", { class: "card stat" }, [h("div", { class: "num", text: String(s[0]) }), h("div", { class: "lbl", text: s[1] })]));
+    });
+
+    var t = $("dashTable"); clear(t);
+    t.appendChild(h("thead", null, [h("tr", null, [h("th", { text: "Event" }), h("th", { class: "n", text: "People coming" }), h("th", { class: "n", text: "Replied" }), h("th", { class: "n", text: "Waiting" })])]));
+    var body = h("tbody");
+    EVENTS.forEach(function (e) {
+      var invited = gs.filter(function (g) { return (g.events || []).indexOf(e.id) >= 0; });
+      var people = 0, rep = 0, yes = 0;
+      invited.forEach(function (g) { var r = state.rsvps[g.id]; if (r) { rep++; var n = (r.events || {})[e.id] || 0; people += n; if (n) yes++; } });
+      var pct = invited.length ? Math.round(rep / invited.length * 100) : 0;
+      body.appendChild(h("tr", null, [
+        h("td", null, [h("div", { text: e.title }), h("div", { class: "note", text: dayOf(e.id) + " · " + e.when + " · " + yes + " of " + invited.length + " invited coming" }), h("div", { class: "bar" }, [h("span", { style: "width:" + pct + "%" })])]),
+        h("td", { class: "n", text: String(people) }), h("td", { class: "n", text: String(rep) }), h("td", { class: "n", text: String(invited.length - rep) })
+      ]));
+    });
+    t.appendChild(body);
+
+    var pend = $("pendingList"); clear(pend);
+    var waiting = gs.filter(function (g) { return !state.rsvps[g.id]; });
+    if (!gs.length) pend.textContent = "Add guests on the Guests tab to see who still needs to reply.";
+    else if (!waiting.length) pend.textContent = "Everyone has replied.";
+    else pend.textContent = waiting.map(guestLabel).join(", ");
+
+    var notes = $("notesList"); clear(notes);
+    var food = {}; replied.forEach(function (g) { var f = state.rsvps[g.id].food; if (f) food[f] = (food[f] || 0) + 1; });
+    var foodLine = Object.keys(food).map(function (k) { return FOOD_LABEL[k] + ": " + food[k]; }).join(" · ");
+    if (foodLine) notes.appendChild(h("p", { style: "margin:0 0 10px", text: "Households by food: " + foodLine }));
+    var withNotes = replied.filter(function (g) { return state.rsvps[g.id].note; });
+    withNotes.forEach(function (g) {
+      notes.appendChild(h("div", { class: "ev" }, [h("div", { style: "color:var(--text)", text: guestLabel(g) }), h("div", { text: state.rsvps[g.id].note })]));
+    });
+    if (!foodLine && !withNotes.length) notes.textContent = "Nothing yet.";
+  }
+
+  // --- Replies ---
+  function renderReplyGuestSelect() {
+    var sel = $("replyGuest");
+    var current = sel.value;
+    clear(sel);
+    sel.appendChild(h("option", { value: "", text: "Choose a guest" }));
+    sortedGuests().forEach(function (g) { sel.appendChild(h("option", { value: g.id, text: guestLabel(g) + (state.rsvps[g.id] ? " (replied)" : "") })); });
+    if (current && state.guests[current]) sel.value = current;
+    if (!$("replyForm").childNodes.length) renderReplyForm(null);
+  }
+  function renderReplyForm(prefill) {
+    var gid = $("replyGuest").value; var form = $("replyForm");
+    if (!gid || !state.guests[gid]) { clear(form); form.appendChild(h("p", { class: "muted", text: "Choose a guest to enter or change their reply." })); return; }
+    var g = state.guests[gid];
+    buildReplyForm(form, {
+      eventIds: g.events, initial: prefill || state.rsvps[gid] || null, submitLabel: "Save reply",
+      onSubmit: function (data, status, btn) {
+        var rec = { guestId: gid, events: data.events, vehicles: data.vehicles, rooms: data.rooms, food: data.food, note: data.note, updated: Date.now() };
+        btn.disabled = true;
+        state.db.doc("rsvps/" + gid).set(rec).then(function () { setStatus(status, "Saved the reply for " + guestLabel(g) + ".", "ok"); },
+          function (err) { setStatus(status, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
+          .then(function () { btn.disabled = false; });
+      }
+    });
+  }
+  $("replyGuest").addEventListener("change", function () { renderReplyForm(null); });
+  $("pasteRead").addEventListener("click", function () {
+    var st = $("pasteStatus");
+    var parsed = parseReply($("pasteBox").value);
+    if (!parsed) { setStatus(st, "This doesn't look like an RSVP from the page. Enter it by hand below instead.", "bad"); return; }
+    var gid = parsed.guestId && state.guests[parsed.guestId] ? parsed.guestId : "";
+    if (!gid && parsed.data.name) {
+      var nm = parsed.data.name.toLowerCase();
+      var hit = sortedGuests().filter(function (g) { return guestLabel(g).toLowerCase() === nm || (g.name || "").toLowerCase() === nm; });
+      if (hit.length === 1) gid = hit[0].id;
+    }
+    $("replyGuest").value = gid;
+    if (gid) {
+      renderReplyForm(parsed.data);
+      setStatus(st, "Matched to " + guestLabel(state.guests[gid]) + ". Check it below and press Save reply.", "ok");
+    } else {
+      setStatus(st, "Read the reply from " + (parsed.data.name || "a guest") + ", but couldn't match a guest on your list. Choose the guest below, then save.", "bad");
+      var once = function () { $("replyGuest").removeEventListener("change", once); renderReplyForm(parsed.data); };
+      $("replyGuest").addEventListener("change", once);
+      renderReplyForm(null);
+    }
+    $("replyForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // --- Greeting ---
+  var greetingDirty = false;
+  ["tTemplate", "tSign", "tLink"].forEach(function (id) { $(id).addEventListener("input", function () { greetingDirty = true; }); });
+  function renderGreeting() {
+    if (greetingDirty) return;
+    var s = settings();
+    $("tTemplate").value = s.template; $("tSign").value = s.sign; $("tLink").value = s.link;
+  }
+  $("tSave").addEventListener("click", function () {
+    var st = $("tStatus");
+    var link = $("tLink").value.trim();
+    if (link && !/^https:\/\//.test(link)) { setStatus(st, "The page link should start with https://", "bad"); return; }
+    var rec = { template: $("tTemplate").value.slice(0, 2000), sign: $("tSign").value.trim().slice(0, 120), link: link.slice(0, 500), updated: Date.now() };
+    $("tSave").disabled = true;
+    state.db.doc("settings/main").set(rec).then(function () { greetingDirty = false; setStatus(st, "Greeting saved.", "ok"); },
+      function (err) { setStatus(st, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
+      .then(function () { $("tSave").disabled = false; });
+  });
+
+  // ---------- Start ----------
+  var inv = readInvite();
+  if (inv) showRsvp(inv); else showView("home");
+  window.addEventListener("hashchange", function () { var i = readInvite(); if (i) showRsvp(i); });
+})();
+</script>
+</body>
+</html>
