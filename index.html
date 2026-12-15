@@ -3,56 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kainlee Reunion 2027</title>
-<meta name="claude:search" content="Kainlee Reunion 2027, 01 to 03 January 2027: programme, guest RSVP form, organiser guest list with WhatsApp invitations, and a live attendance dashboard.">
+<title>Kainlee Reunion App</title>
+<meta name="claude:search" content="Kainlee Reunion App for the battalion's Raising Day and reunion, 01 to 03 January 2027: programme, guest RSVP with event tick boxes, organiser guest list with room, vehicle and driver allotment, WhatsApp greetings, and a live dashboard.">
 <style>
   :root {
-    --bg: #0b0b0b; --panel: #151513; --panel2: #1d1c19; --line: #2e2c26;
-    --text: #f3efe4; --muted: #b3ab98; --gold: #d4af37; --gold2: #f0d27a;
-    --onGold: #141008; --ok: #7fc98a; --warn: #e6b450; --bad: #e57b6f;
+    --bg: #0a0a09; --panel: #141412; --panel2: #1c1b18; --line: #2d2b25;
+    --text: #f4f0e5; --muted: #b0a893; --gold: #d4af37; --gold2: #f0d27a; --goldSoft: rgba(212,175,55,.14);
+    --onGold: #141008; --ok: #7fc98a; --okSoft: rgba(127,201,138,.14); --warn: #e6b450; --warnSoft: rgba(230,180,80,.14);
+    --bad: #e57b6f; --badSoft: rgba(229,123,111,.14);
   }
   [data-theme="light"] {
     --bg: #faf6ec; --panel: #ffffff; --panel2: #f3ecdb; --line: #e2d8c1;
-    --text: #1d1a12; --muted: #6b6250; --gold: #9a7a14; --gold2: #7d6210;
-    --onGold: #fffaf0; --ok: #2f7d3b; --warn: #8a5d00; --bad: #a83a2e;
+    --text: #1d1a12; --muted: #6b6250; --gold: #9a7a14; --gold2: #7d6210; --goldSoft: rgba(154,122,20,.12);
+    --onGold: #fffaf0; --ok: #2f7d3b; --okSoft: rgba(47,125,59,.12); --warn: #8a5d00; --warnSoft: rgba(138,93,0,.12);
+    --bad: #a83a2e; --badSoft: rgba(168,58,46,.12);
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --bg: #faf6ec; --panel: #ffffff; --panel2: #f3ecdb; --line: #e2d8c1;
-      --text: #1d1a12; --muted: #6b6250; --gold: #9a7a14; --gold2: #7d6210;
-      --onGold: #fffaf0; --ok: #2f7d3b; --warn: #8a5d00; --bad: #a83a2e;
+      --text: #1d1a12; --muted: #6b6250; --gold: #9a7a14; --gold2: #7d6210; --goldSoft: rgba(154,122,20,.12);
+      --onGold: #fffaf0; --ok: #2f7d3b; --okSoft: rgba(47,125,59,.12); --warn: #8a5d00; --warnSoft: rgba(138,93,0,.12);
+      --bad: #a83a2e; --badSoft: rgba(168,58,46,.12);
     }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
-  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .serif { font-family: Georgia, "Times New Roman", serif; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
   a { color: var(--gold2); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-  header.top { border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; cursor: pointer; background: none; border: 0; color: var(--text); font-size: 16px; padding: 0; }
-  .brand .spark { color: var(--gold); font-size: 20px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; cursor: pointer; background: none; border: 0; color: var(--text); font-size: 16px; padding: 0; font-family: inherit; }
+  .brand .spark { color: var(--gold); font-size: 20px; display: inline-block; animation: spin 12s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .linkbtn { background: none; border: 0; color: var(--gold2); font: inherit; cursor: pointer; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font: 600 15px/1.2 inherit; font-family: inherit; cursor: pointer; border: 1px solid var(--gold); text-decoration: none; min-height: 44px; }
-  .btn.gold { background: var(--gold); color: var(--onGold); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font: 600 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; border: 1px solid var(--gold); text-decoration: none; min-height: 44px; transition: transform .15s ease, background .2s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.gold { background: var(--gold); color: var(--onGold); box-shadow: 0 6px 24px -8px var(--gold); }
   .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--gold); }
   .btn.small { padding: 7px 14px; min-height: 36px; font-size: 14px; }
   .btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
   .btn:disabled { opacity: .5; cursor: default; }
-  .btn:focus-visible, .linkbtn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+  .btn:focus-visible, .linkbtn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible, .chip:focus-visible, .pick:focus-within, .choice:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
-  .hero { padding: 64px 0 40px; }
+  .hero { padding: 56px 0 36px; position: relative; }
+  .hero::before { content: ""; position: absolute; inset: -40px -20% auto auto; width: 520px; height: 520px; background: radial-gradient(circle, var(--goldSoft), transparent 65%); pointer-events: none; }
   .eyebrow { color: var(--gold2); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(40px, 8vw, 76px); line-height: 1.04; margin: 14px 0 18px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(40px, 8vw, 74px); line-height: 1.04; margin: 14px 0 18px; }
   h1 em { color: var(--gold); font-style: italic; }
-  .lead { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 0 28px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 26px; }
   .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .countdown { display: flex; gap: 10px; margin: 0 0 28px; flex-wrap: wrap; }
+  .countdown .u { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; min-width: 78px; text-align: center; }
+  .countdown .n { font-family: Georgia, serif; font-size: 30px; color: var(--gold2); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .countdown .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
   section.block { padding: 36px 0; border-top: 1px solid var(--line); }
   h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 32px; margin: 0 0 20px; }
   h3 { margin: 0 0 8px; font-size: 17px; }
   .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .day { transition: transform .25s ease, border-color .25s; }
+  .day:hover { transform: translateY(-3px); border-color: var(--gold); }
   .day h3 { color: var(--gold2); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
   .day .date { font-family: Georgia, serif; font-size: 22px; margin-bottom: 10px; }
   .ev { padding: 10px 0; border-top: 1px solid var(--line); }
@@ -62,6 +74,8 @@
   .features p, .muted { color: var(--muted); margin: 0; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 24px 0 40px; margin-top: 24px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
   /* forms */
   label { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
@@ -69,52 +83,96 @@
     width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
     border-radius: 10px; padding: 10px 12px; font: inherit; min-height: 44px;
   }
-  textarea { min-height: 120px; resize: vertical; }
+  textarea { min-height: 110px; resize: vertical; }
   .field { margin-bottom: 14px; }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; }
-  .checks { display: grid; gap: 8px; }
-  .checks label { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: 15px; margin: 0; }
-  .checks input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--gold); }
-  .evrow { display: grid; grid-template-columns: 1fr 170px; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-  .evrow:first-child { border-top: 0; }
-  @media (max-width: 520px) { .evrow { grid-template-columns: 1fr; } }
   .note { font-size: 14px; color: var(--muted); }
   .status { min-height: 22px; font-size: 14px; margin-top: 10px; }
   .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
   pre.msg { white-space: pre-wrap; word-break: break-word; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0 0 12px; }
+  fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 6px; margin: 0 0 16px; }
+  legend { padding: 0 6px; color: var(--gold2); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* tick cards and choices */
+  .picks { display: grid; gap: 10px; }
+  .pick { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); cursor: pointer; transition: border-color .2s, background .2s, transform .15s; margin: 0; color: var(--text); font-size: 15px; }
+  .pick:hover { border-color: var(--gold); }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick .box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--muted); display: grid; place-items: center; margin-top: 1px; transition: all .2s; }
+  .pick .box::after { content: "✓"; color: var(--onGold); font-weight: 700; font-size: 15px; transform: scale(0); transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+  .pick.on { border-color: var(--gold); background: var(--goldSoft); }
+  .pick.on .box { background: var(--gold); border-color: var(--gold); }
+  .pick.on .box::after { transform: scale(1); }
+  .pick .sub { color: var(--muted); font-size: 13px; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .choice { text-align: left; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); color: var(--text); cursor: pointer; font: inherit; transition: all .2s; }
+  .choice:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .choice[aria-pressed="true"] { border-color: var(--gold); background: var(--goldSoft); }
+  .choice b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { background: transparent; border: 0; color: var(--text); font: inherit; padding: 9px 18px; cursor: pointer; min-height: 42px; }
+  .seg button[aria-pressed="true"] { background: var(--gold); color: var(--onGold); font-weight: 600; }
+  .stepper { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .stepper button { width: 44px; height: 44px; background: transparent; border: 0; color: var(--gold2); font-size: 22px; cursor: pointer; }
+  .stepper output { min-width: 44px; text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .qrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--line); }
+  .qrow:first-child { border-top: 0; }
+
+  /* wizard */
+  .dots { display: flex; gap: 8px; margin-bottom: 18px; }
+  .dots span { height: 6px; flex: 1; border-radius: 3px; background: var(--line); transition: background .4s; }
+  .dots span.on { background: var(--gold); }
+  .step { animation: stepIn .45s ease both; }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+  .navrow { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+  .confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .2; } }
 
   /* desk */
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 24px 0 20px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0 20px; }
   .tab { background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; }
   .tab[aria-selected="true"] { background: var(--gold); color: var(--onGold); border-color: var(--gold); font-weight: 600; }
-  .glist { display: grid; gap: 10px; }
-  .gitem { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
-  .gitem .name { font-weight: 600; }
-  .gitem .meta { color: var(--muted); font-size: 14px; }
-  .pill { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); margin-left: 8px; vertical-align: 2px; }
-  .pill.ok { color: var(--ok); border-color: var(--ok); }
-  .pill.wait { color: var(--warn); border-color: var(--warn); }
-  .pill.no { color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-  @media (max-width: 620px) { .gitem { grid-template-columns: 1fr; } .actions { justify-content: flex-start; } }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .stat .num { font-family: Georgia, serif; font-size: 36px; line-height: 1.1; color: var(--gold2); font-variant-numeric: tabular-nums; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat .num { font-family: Georgia, serif; font-size: 34px; line-height: 1.1; color: var(--gold2); font-variant-numeric: tabular-nums; }
   .stat .lbl { color: var(--muted); font-size: 14px; }
-  table.dash { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  table.dash th, table.dash td { text-align: left; padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: top; }
-  table.dash th { color: var(--muted); font-weight: 500; font-size: 13px; border-top: 0; }
-  table.dash td.n { text-align: right; } table.dash th.n { text-align: right; }
-  .bar { height: 6px; background: var(--panel2); border-radius: 3px; margin-top: 6px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--gold); }
+  .evbars { display: grid; gap: 14px; }
+  .evbar .top { display: flex; justify-content: space-between; gap: 12px; }
+  .evbar .top b { font-weight: 600; }
+  .evbar .cnt { color: var(--gold2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { height: 8px; background: var(--panel2); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold2)); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--gold); color: var(--onGold); border-color: var(--gold); }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: var(--ok); background: var(--okSoft); }
+  .pill.wait { color: var(--warn); border-color: var(--warn); background: var(--warnSoft); }
+  .pill.no { color: var(--bad); border-color: var(--bad); background: var(--badSoft); }
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .gcard { display: grid; gap: 10px; animation: stepIn .35s ease both; }
+  .gcard .head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .gcard .name { font-weight: 600; font-size: 16px; }
+  .gcard .meta { color: var(--muted); font-size: 13px; }
+  .kv { display: grid; grid-template-columns: 74px 1fr; gap: 4px 10px; font-size: 14px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; }
+  .kv dd.warn { color: var(--warn); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+  .editor { border-color: var(--gold); }
   [hidden] { display: none !important; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <button class="brand" id="goHome" type="button"><span class="spark" aria-hidden="true">✦</span> Kainlee Reunion 2027</button>
+    <button class="brand" id="goHome" type="button"><span class="spark" aria-hidden="true">✦</span> Kainlee Reunion App</button>
     <button class="linkbtn" id="goDesk" type="button">Organiser desk</button>
   </div>
 </header>
@@ -123,27 +181,28 @@
   <!-- HOME -->
   <div id="viewHome">
     <div class="wrap hero">
-      <div class="eyebrow">01 – 03 January 2027 · Three-day homecoming</div>
+      <div class="eyebrow">Raising Day &amp; Reunion · 01 – 03 January 2027</div>
       <h1><em>Kainlee</em> Reunion 2027</h1>
-      <p class="lead">Send each guest a warm personal greeting with their private RSVP link, and watch attendance for every event of the programme fill up.</p>
+      <p class="lead">Three days to come home to the Battalion: old friends, the Sainik Sammelan, the Quarter Guard and the Barakhana. Tell us you're coming, and we'll take care of the rest.</p>
+      <div class="countdown" id="countHome" aria-label="Time until the reunion"></div>
       <div class="row">
-        <button class="btn gold" id="homeRsvp" type="button">Reply to your invitation</button>
-        <a class="btn ghost" href="#how" id="howLink">How it works →</a>
+        <button class="btn gold" id="homeRsvp" type="button">Fill in my attendance</button>
+        <a class="btn ghost" href="#programme" id="progLink">See the programme</a>
       </div>
     </div>
-    <section class="block">
+    <section class="block" id="programme">
       <div class="wrap">
-        <h2>The programme</h2>
-        <div class="days" id="programme"></div>
+        <h2 class="reveal">The programme</h2>
+        <div class="days" id="programmeDays"></div>
       </div>
     </section>
-    <section class="block" id="how">
+    <section class="block">
       <div class="wrap">
-        <h2>How it works</h2>
+        <h2 class="reveal">Your stay with us</h2>
         <div class="features">
-          <div class="card"><h3>Private organiser desk</h3><p>Add, edit and remove guests. Only the organiser sees the guest list and the replies.</p></div>
-          <div class="card"><h3>One-tap WhatsApp share</h3><p>Each guest gets a personal greeting with their own RSVP link. You can change the wording.</p></div>
-          <div class="card"><h3>Programme dashboard</h3><p>Attending, vehicles, guest rooms and food, counted for every event as replies come in.</p></div>
+          <div class="card reveal"><h3>Pick your events</h3><p>Tick the events you'll attend and tell us how many of you are coming.</p></div>
+          <div class="card reveal"><h3>Room and transport</h3><p>Let us know if you need a guest room or a vehicle, and when you arrive. We'll arrange both.</p></div>
+          <div class="card reveal"><h3>A word for the Battalion</h3><p>Tell us how you have been. Every message is read with joy.</p></div>
         </div>
       </div>
     </section>
@@ -151,105 +210,83 @@
 
   <!-- GUEST RSVP -->
   <div id="viewRsvp" hidden>
-    <div class="wrap hero" style="padding-top:40px">
-      <div class="eyebrow">01 – 03 January 2027 · Your RSVP</div>
-      <h1 class="serif" style="font-size:clamp(34px,6vw,56px)" id="rsvpTitle">You're invited</h1>
-      <p class="lead" id="rsvpLead">Tell us which events you'll join. When you finish, your reply opens in WhatsApp, ready to send to the organiser.</p>
-      <div class="card">
-        <form id="rsvpForm" novalidate></form>
-      </div>
-      <div class="card" id="rsvpDone" hidden style="margin-top:16px">
-        <h3>Your reply is ready</h3>
-        <p class="muted" style="margin-bottom:12px">Send it to the organiser on WhatsApp. If WhatsApp didn't open, copy the text below and paste it into your chat with the organiser.</p>
-        <pre class="msg" id="rsvpMsg"></pre>
-        <div class="row">
-          <a class="btn gold" id="rsvpWa" target="_blank" rel="noopener">Open WhatsApp</a>
-          <button class="btn ghost" id="rsvpCopy" type="button">Copy reply</button>
-        </div>
-        <div class="status" id="rsvpCopyStatus" role="status"></div>
+    <div class="wrap hero" style="padding-top:36px">
+      <div class="eyebrow">Kainlee Reunion · 01 – 03 January 2027</div>
+      <h1 style="font-size:clamp(32px,6vw,54px)" id="rsvpTitle">You're invited</h1>
+      <div class="card" style="max-width:760px">
+        <div class="dots" id="rsvpDots" aria-hidden="true"></div>
+        <div id="rsvpStep"></div>
       </div>
     </div>
   </div>
 
   <!-- ORGANISER DESK -->
   <div id="viewDesk" hidden>
-    <div class="wrap" style="padding-top:32px">
+    <div class="wrap" style="padding-top:30px">
       <div class="eyebrow">Organiser desk</div>
-      <h2 style="margin-top:8px">Guests, replies and the programme count</h2>
+      <h2 style="margin-top:8px">Kainlee Reunion App</h2>
       <div id="deskGate" class="card"><p class="muted" id="deskGateText">Opening the desk…</p></div>
       <div id="deskBody" hidden>
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" data-tab="dash" aria-selected="true" type="button">Dashboard</button>
           <button class="tab" role="tab" data-tab="guests" aria-selected="false" type="button">Guests</button>
-          <button class="tab" role="tab" data-tab="replies" aria-selected="false" type="button">Add a reply</button>
+          <button class="tab" role="tab" data-tab="replies" aria-selected="false" type="button">Paste a reply</button>
           <button class="tab" role="tab" data-tab="greeting" aria-selected="false" type="button">Greeting</button>
         </div>
 
+        <!-- Dashboard -->
         <div data-panel="dash">
+          <div class="countdown" id="countDesk" aria-label="Time until the reunion"></div>
           <div class="stats" id="stats"></div>
           <div class="card" style="margin-bottom:16px">
-            <h3>Attendance by event</h3>
-            <table class="dash" id="dashTable"></table>
+            <h3>Who is coming to each event</h3>
+            <div class="evbars" id="evBars"></div>
           </div>
-          <div class="card" style="margin-bottom:16px">
-            <h3>Waiting for a reply</h3>
-            <div id="pendingList" class="muted"></div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="row" style="justify-content:space-between">
+              <h3 style="margin:0">Guest board: rooms, vehicles and drivers</h3>
+              <div class="chips" id="boardFilters"></div>
+            </div>
           </div>
-          <div class="card">
-            <h3>Food and notes from guests</h3>
-            <div id="notesList" class="muted"></div>
+          <div class="board" id="board"></div>
+          <div class="card" style="margin-top:16px">
+            <h3>Words from guests</h3>
+            <div id="wordsList" class="muted"></div>
           </div>
         </div>
 
+        <!-- Guests -->
         <div data-panel="guests" hidden>
-          <div class="card" style="margin-bottom:16px">
-            <h3 id="gFormTitle">Add a guest</h3>
-            <form id="guestForm" novalidate>
-              <div class="grid2">
-                <div class="field"><label for="gName">Name</label><input type="text" id="gName" autocomplete="off" required></div>
-                <div class="field"><label for="gRank">Rank or appointment (optional)</label><input type="text" id="gRank" autocomplete="off"></div>
-                <div class="field"><label for="gPhone">WhatsApp number with country code (optional)</label><input type="tel" id="gPhone" placeholder="+91 98xxxxxxxx" autocomplete="off"></div>
-              </div>
-              <div class="field">
-                <label>Invited to</label>
-                <div class="checks" id="gEvents"></div>
-              </div>
-              <div class="row">
-                <button class="btn gold" type="submit" id="gSave">Add guest</button>
-                <button class="btn ghost" type="button" id="gCancel" hidden>Cancel edit</button>
-              </div>
-              <div class="status" id="gStatus" role="status"></div>
-            </form>
+          <div class="row" style="justify-content:space-between;margin-bottom:14px">
+            <button class="btn gold" type="button" id="addGuestBtn">Add a guest</button>
+            <div style="flex:1;max-width:340px"><label for="gSearch" class="sr">Find a guest</label><input type="text" id="gSearch" placeholder="Find a guest" autocomplete="off"></div>
           </div>
-          <div class="field" style="max-width:360px"><label for="gSearch">Find a guest</label><input type="text" id="gSearch" autocomplete="off"></div>
-          <div class="glist" id="guestList"></div>
+          <div id="editorHost"></div>
+          <div class="board" id="guestList"></div>
         </div>
 
+        <!-- Paste a reply -->
         <div data-panel="replies" hidden>
-          <div class="card" style="margin-bottom:16px">
+          <div class="card">
             <h3>Paste a reply from WhatsApp</h3>
-            <p class="note" style="margin-bottom:10px">Guests send their RSVP to you on WhatsApp. Paste the whole message here and it's matched to the guest.</p>
+            <p class="note" style="margin-bottom:10px">When a guest sends their attendance to you on WhatsApp, paste the whole message here. It's matched to the guest and opened for you to check and save.</p>
             <div class="field"><label for="pasteBox" class="sr">Pasted reply</label><textarea id="pasteBox" placeholder="Paste the guest's WhatsApp reply here"></textarea></div>
             <button class="btn gold" type="button" id="pasteRead">Read reply</button>
             <div class="status" id="pasteStatus" role="status"></div>
           </div>
-          <div class="card">
-            <h3>Reply for a guest</h3>
-            <div class="field" style="max-width:420px"><label for="replyGuest">Guest</label><select id="replyGuest"></select></div>
-            <form id="replyForm" novalidate></form>
-          </div>
         </div>
 
+        <!-- Greeting -->
         <div data-panel="greeting" hidden>
           <div class="card">
-            <h3>Greeting sent with each RSVP link</h3>
-            <p class="note" style="margin-bottom:12px">{name} becomes the guest's name, and {link} becomes their personal RSVP link.</p>
-            <div class="field"><label for="tTemplate">Greeting</label><textarea id="tTemplate" style="min-height:200px"></textarea></div>
+            <h3>WhatsApp greeting sent with each guest's link</h3>
+            <p class="note" style="margin-bottom:12px">Pick a style. Each guest's message is made from it with their name and personal link, and you can still change the words before sending. In your own wording, {name} becomes the guest's name, {link} their link, {programme} the programme and {sign} your sign-off.</p>
+            <div class="field"><label>Style</label><div class="chips" id="styleChips"></div></div>
+            <div class="field"><label for="tTemplate">Wording</label><textarea id="tTemplate" style="min-height:300px"></textarea></div>
             <div class="grid2">
-              <div class="field"><label for="tSign">Signed by</label><input type="text" id="tSign" autocomplete="off"></div>
-              <div class="field"><label for="tLink">Link to this page, as guests open it</label><input type="text" id="tLink" autocomplete="off" placeholder="https://"></div>
+              <div class="field"><label for="tSign">Signed by</label><textarea id="tSign" style="min-height:70px"></textarea></div>
+              <div class="field"><label for="tLink">Link to this page, as guests open it</label><input type="text" id="tLink" autocomplete="off" placeholder="https://"><p class="note" style="margin-top:6px">Use the link you get from the page's Share menu after sharing it with anyone who has the link.</p></div>
             </div>
-            <p class="note" style="margin-bottom:12px">Guests open the page from this link, so it should be the link you get when you share this page with anyone who has the link.</p>
             <button class="btn gold" type="button" id="tSave">Save greeting</button>
             <div class="status" id="tStatus" role="status"></div>
           </div>
@@ -260,7 +297,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>© Kainlee Reunion 2027 · 01 – 03 January 2027</span><span>Hosted with love</span></div>
+  <div class="wrap"><span>© Kainlee Reunion 2027 · 01 – 03 January 2027</span><span>Hosted with love by the Battalion</span></div>
 </footer>
 
 <script>
@@ -269,24 +306,39 @@
 
   // ---------- Programme ----------
   var DAYS = [
-    { day: "Day 1", date: "Friday, 1 January", events: [
-      { id: "d1dinner", title: "Dinner at Gorkha House", when: "Evening", short: "Gorkha House dinner (Fri)" } ] },
-    { day: "Day 2", date: "Saturday, 2 January", events: [
-      { id: "d2sammelan", title: "Raising Day Spl Sainik Sammelan & Visit Quarter Guard", when: "Forenoon", short: "Sainik Sammelan & Quarter Guard (Sat)" },
-      { id: "d2mess", title: "Raising Day Dinner at Officers Mess", when: "Evening", short: "Officers Mess dinner (Sat)" },
-      { id: "d2jco", title: "Reunion Dinner for JCO / ORs", when: "Evening", short: "JCO / ORs dinner (Sat)" } ] },
-    { day: "Day 3", date: "Sunday, 3 January", events: [
-      { id: "d3barakhana", title: "Reunion Barakhana (Lunch)", when: "Afternoon", short: "Barakhana lunch (Sun)" } ] }
+    { day: "Day 1", date: "Friday, 01 January 2027", dshort: "01 Jan 27", events: [
+      { id: "d1dinner", title: "Dinner at Gorkha House", when: "Evening", short: "Gorkha House dinner (01 Jan)" } ] },
+    { day: "Day 2", date: "Saturday, 02 January 2027", dshort: "02 Jan 27", events: [
+      { id: "d2sammelan", title: "Raising Day Spl Sainik Sammelan & Visit Quarter Guard", when: "Forenoon", short: "Sainik Sammelan & Quarter Guard (02 Jan)" },
+      { id: "d2mess", title: "Raising Day Dinner at Officers Mess", when: "Evening", short: "Officers Mess dinner (02 Jan)" } ] },
+    { day: "Day 3", date: "Sunday, 03 January 2027", dshort: "03 Jan 27", events: [
+      { id: "d3barakhana", title: "Reunion Barakhana (Lunch)", when: "Afternoon", short: "Barakhana lunch (03 Jan)" },
+      { id: "d3jco", title: "Reunion Dinner for JCO / ORs", when: "Evening", short: "JCO / ORs dinner (03 Jan)" } ] }
   ];
-  var EVENTS = [];
-  DAYS.forEach(function (d) { d.events.forEach(function (e) { EVENTS.push(e); }); });
-  var FOOD = [["", "Choose"], ["nonveg", "Non-veg"], ["veg", "Veg"], ["mixed", "Some veg, some non-veg"], ["other", "Other (say in the note)"]];
+  var EVENTS = [], EVENT_BY_ID = {}, DAY_OF = {};
+  DAYS.forEach(function (d) { d.events.forEach(function (e) { EVENTS.push(e); EVENT_BY_ID[e.id] = e; DAY_OF[e.id] = d; }); });
+  var START = new Date("2027-01-01T00:00:00+05:30").getTime();
+  var FOOD = [["", "No preference"], ["nonveg", "Non-veg"], ["veg", "Veg"], ["mixed", "Some veg, some non-veg"]];
   var FOOD_LABEL = {}; FOOD.forEach(function (f) { FOOD_LABEL[f[0]] = f[1]; });
-  var CODE_TAG = "KR27";
+  var CATEGORIES = ["", "Officer", "JCO", "OR", "Veer Nari", "Family", "Civilian guest", "Other"];
 
-  var DEFAULT_TEMPLATE = "Dear {name},\n\nWith great joy we invite you to the Kainlee Reunion 2027, our three-day homecoming from 01 to 03 January 2027.\n\nPlease tell us which events you will join, and whether you need a guest room, using your personal link:\n{link}\n\nWe look forward to welcoming you home.\n\nWarm regards,\n{sign}";
+  function programmeText() {
+    return DAYS.map(function (d) {
+      return "🔹 " + d.dshort + ": " + d.events.map(function (e) { return e.title + (e.when === "Forenoon" ? " (FN)" : ""); }).join(", ");
+    }).join("\n");
+  }
 
-  // ---------- Small helpers ----------
+  var STYLES = [
+    { id: "warm", label: "Warm", text:
+"Jai Hind {name},\n\nWarm greetings from all ranks of the Battalion. We hope you and your family are keeping good health and high spirits. How have you been, and how is everything at home? All of us here are doing well, and the Battalion often remembers the years you gave to it.\n\nIt gives us immense pleasure to invite you to our Raising Day and the Kainlee Reunion, from 01 to 03 January 2027. Having you back among us would mean a great deal.\n\n{programme}\n\nKindly fill in your attendance at your personal link below, so we can arrange your stay and transport:\n{link}\n\nLooking forward to welcoming you home.\n\nWith warm regards,\n{sign}" },
+    { id: "formal", label: "Formal", text:
+"Respected {name},\n\nGreetings from the Battalion. We trust you are in good health. How have you been keeping, and how is your family? All here are well and in fine spirits.\n\nOn the occasion of our Raising Day, the Battalion is hosting the Kainlee Reunion from 01 to 03 January 2027, and we cordially invite you to be a part of it.\n\n{programme}\n\nKindly confirm your attendance and the events you will join through the link below:\n{link}\n\nWith regards,\n{sign}" },
+    { id: "personal", label: "Short and personal", text:
+"Namaste {name}! How are you, and how is your health? It has been a while, and we would love to hear how you have been. All of us here are doing well.\n\nThe Battalion's Raising Day and Kainlee Reunion is from 01 to 03 Jan 2027, and we would be delighted to have you with us. Kindly fill in your attendance here:\n{link}\n\nAyo Gorkhali!\n{sign}" }
+  ];
+  var DEFAULT_SIGN = "The Reunion Committee";
+
+  // ---------- Helpers ----------
   function $(id) { return document.getElementById(id); }
   function h(tag, attrs, kids) {
     var el = document.createElement(tag);
@@ -303,23 +355,20 @@
   }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
   function setStatus(el, text, kind) { el.textContent = text || ""; el.className = "status" + (kind ? " " + kind : ""); }
-  function newId() { var s = ""; var a = "abcdefghjkmnpqrstuvwxyz23456789"; for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  function newId() { var s = "", a = "abcdefghjkmnpqrstuvwxyz23456789"; for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
   function digits(p) { return String(p || "").replace(/[^0-9]/g, ""); }
   function b64urlEncode(str) {
-    var bytes = new TextEncoder().encode(str); var bin = "";
+    var bytes = new TextEncoder().encode(str), bin = "";
     bytes.forEach(function (b) { bin += String.fromCharCode(b); });
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   function b64urlDecode(s) {
     s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
-    var bin = atob(s); var bytes = new Uint8Array(bin.length);
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
-  function waLink(phone, text) {
-    var d = digits(phone);
-    return "https://wa.me/" + (d ? d : "") + "?text=" + encodeURIComponent(text);
-  }
+  function waLink(phone, text) { return "https://wa.me/" + digits(phone) + "?text=" + encodeURIComponent(text); }
   function copyText(text, statusEl) {
     function fallback() {
       var ta = h("textarea", { style: "position:fixed;left:-9999px;top:0" }); ta.value = text;
@@ -328,104 +377,90 @@
       document.body.removeChild(ta);
       setStatus(statusEl, ok ? "Copied." : "Couldn't copy here. Select the text and copy it.", ok ? "ok" : "bad");
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { setStatus(statusEl, "Copied.", "ok"); }, fallback);
-    } else fallback();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { setStatus(statusEl, "Copied.", "ok"); }, fallback);
+    else fallback();
   }
   function guestLabel(g) { return (g.rank ? g.rank + " " : "") + (g.name || "Guest"); }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- Programme on the home page ----------
-  (function renderProgramme() {
-    var box = $("programme");
-    DAYS.forEach(function (d) {
-      var card = h("div", { class: "card day" }, [h("h3", { text: d.day }), h("div", { class: "date", text: d.date })]);
-      d.events.forEach(function (e) {
-        card.appendChild(h("div", { class: "ev" }, [h("div", { text: e.title }), h("div", { class: "when", text: e.when })]));
+  function tickBox(checked, title, sub, onChange) {
+    var input = h("input", { type: "checkbox" }); input.checked = !!checked;
+    var lab = h("label", { class: "pick" + (checked ? " on" : "") }, [input, h("span", { class: "box", "aria-hidden": "true" }),
+      h("span", null, [h("div", { text: title }), sub ? h("div", { class: "sub", text: sub }) : null])]);
+    input.addEventListener("change", function () { lab.classList.toggle("on", input.checked); if (onChange) onChange(input.checked); });
+    return { el: lab, input: input };
+  }
+  function segmented(options, value, onChange, labelledBy) {
+    var wrap = h("div", { class: "seg", role: "group", "aria-label": labelledBy || "" });
+    options.forEach(function (o) {
+      var b = h("button", { type: "button", "aria-pressed": String(o[0] === value), text: o[1] });
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(wrap.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); onChange(o[0]);
       });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+  function stepper(value, min, max, onChange, label) {
+    var out = h("output", { text: String(value), "aria-live": "polite" });
+    function set(v) { value = Math.max(min, Math.min(max, v)); out.textContent = String(value); onChange(value); }
+    return h("div", { class: "stepper", role: "group", "aria-label": label }, [
+      h("button", { type: "button", "aria-label": "One fewer", text: "−", onclick: function () { set(value - 1); } }), out,
+      h("button", { type: "button", "aria-label": "One more", text: "+", onclick: function () { set(value + 1); } })]);
+  }
+
+  // ---------- Countdown ----------
+  function renderCountdown(el) {
+    var ms = START - Date.now();
+    clear(el);
+    if (ms <= 0) { el.appendChild(h("div", { class: "u" }, [h("div", { class: "n", text: "Welcome home" }), h("div", { class: "l", text: "The reunion is on" })])); return; }
+    var d = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+    [[d, "Days"], [hh, "Hours"], [mm, "Minutes"], [ss, "Seconds"]].forEach(function (p) {
+      el.appendChild(h("div", { class: "u" }, [h("div", { class: "n", text: String(p[0]).padStart(2, "0") }), h("div", { class: "l", text: p[1] })]));
+    });
+  }
+  function tickCountdowns() { renderCountdown($("countHome")); renderCountdown($("countDesk")); }
+  tickCountdowns(); setInterval(tickCountdowns, 1000);
+
+  // ---------- Home ----------
+  (function renderProgramme() {
+    var box = $("programmeDays");
+    DAYS.forEach(function (d) {
+      var card = h("div", { class: "card day reveal" }, [h("h3", { text: d.day }), h("div", { class: "date", text: d.date })]);
+      d.events.forEach(function (e) { card.appendChild(h("div", { class: "ev" }, [h("div", { text: e.title }), h("div", { class: "when", text: e.when })])); });
       box.appendChild(card);
     });
   })();
+  (function reveals() {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) || reduceMotion) { Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: .12 });
+    Array.prototype.forEach.call(els, function (e, i) { e.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(e); });
+  })();
 
-  // ---------- The RSVP form (shared by guests and the organiser) ----------
-  function buildReplyForm(form, opts) {
-    // opts: { eventIds, name, nameEditable, initial, submitLabel, onSubmit }
-    clear(form);
-    var init = opts.initial || {};
-    var counts = init.events || {};
-    var evIds = opts.eventIds && opts.eventIds.length ? opts.eventIds : EVENTS.map(function (e) { return e.id; });
-    var nameInput = null;
-    if (opts.nameEditable) {
-      nameInput = h("input", { type: "text", id: form.id + "Name", autocomplete: "name" });
-      nameInput.value = opts.name || "";
-      form.appendChild(h("div", { class: "field" }, [h("label", { for: form.id + "Name", text: "Your name and rank" }), nameInput]));
+  // ---------- Reply format (sent on WhatsApp, read back on the desk) ----------
+  function blankReply() { return { attending: "", events: {}, people: 1, room: false, transport: false, arrival: "", food: "", wellbeing: "", note: "", name: "" }; }
+  function replyText(guestId, r) {
+    var lines = ["RSVP · Kainlee Reunion 2027", "Name: " + r.name, ""];
+    if (r.attending === "yes") {
+      lines.push("I will attend 🙏", "");
+      lines.push("Events:");
+      EVENTS.forEach(function (e) { if (r.events[e.id]) lines.push("✅ " + e.short); });
+      lines.push("", "People coming: " + r.people);
+      lines.push("Guest room: " + (r.room ? "Needed" : "Not needed"));
+      lines.push("Transport from the unit: " + (r.transport ? "Needed" : "Not needed"));
+      if (r.arrival) lines.push("Arrival: " + r.arrival);
+      if (r.food) lines.push("Food: " + FOOD_LABEL[r.food]);
+    } else {
+      lines.push("Sorry, I won't be able to attend this time.");
     }
-    form.appendChild(h("h3", { text: "Which events will you attend?" }));
-    var evBox = h("div", { style: "margin-bottom:14px" });
-    var selects = {};
-    EVENTS.forEach(function (e) {
-      if (evIds.indexOf(e.id) < 0) return;
-      var sel = h("select", { id: form.id + "_" + e.id, "aria-label": e.title });
-      var opt0 = h("option", { value: "0", text: "Not attending" }); sel.appendChild(opt0);
-      for (var n = 1; n <= 10; n++) sel.appendChild(h("option", { value: String(n), text: n === 1 ? "1 person" : n + " people" }));
-      sel.value = String(counts[e.id] || 0);
-      selects[e.id] = sel;
-      evBox.appendChild(h("div", { class: "evrow" }, [
-        h("div", null, [h("div", { text: e.title }), h("div", { class: "note", text: dayOf(e.id) + " · " + e.when })]), sel ]));
-    });
-    form.appendChild(evBox);
-
-    function numSelect(id, label, max, noneText, val) {
-      var sel = h("select", { id: form.id + id });
-      sel.appendChild(h("option", { value: "0", text: noneText }));
-      for (var n = 1; n <= max; n++) sel.appendChild(h("option", { value: String(n), text: String(n) }));
-      sel.value = String(val || 0);
-      return { sel: sel, wrap: h("div", { class: "field" }, [h("label", { for: form.id + id, text: label }), sel]) };
-    }
-    var veh = numSelect("Veh", "Coming in your own vehicle? How many vehicles", 5, "No vehicle", init.vehicles);
-    var room = numSelect("Room", "Do you need a guest room? How many rooms", 5, "No room needed", init.rooms);
-    var food = h("select", { id: form.id + "Food" });
-    FOOD.forEach(function (f) { food.appendChild(h("option", { value: f[0], text: f[1] })); });
-    food.value = init.food || "";
-    var note = h("textarea", { id: form.id + "Note", style: "min-height:80px" }); note.value = init.note || "";
-    form.appendChild(h("div", { class: "grid2" }, [veh.wrap, room.wrap,
-      h("div", { class: "field" }, [h("label", { for: form.id + "Food", text: "Food" }), food])]));
-    form.appendChild(h("div", { class: "field" }, [h("label", { for: form.id + "Note", text: "Anything else we should know (food needs, arrival day, who is coming)" }), note]));
-    var status = h("div", { class: "status", role: "status" });
-    var submit = h("button", { class: "btn gold", type: "submit", text: opts.submitLabel || "Save" });
-    form.appendChild(submit); form.appendChild(status);
-
-    form.onsubmit = function (ev) {
-      ev.preventDefault();
-      var data = { events: {}, vehicles: +veh.sel.value, rooms: +room.sel.value, food: food.value, note: note.value.trim().slice(0, 600) };
-      Object.keys(selects).forEach(function (k) { data.events[k] = +selects[k].value; });
-      if (nameInput) {
-        data.name = nameInput.value.trim().slice(0, 120);
-        if (!data.name) { setStatus(status, "Please add your name so the organiser knows who is replying.", "bad"); nameInput.focus(); return; }
-      }
-      opts.onSubmit(data, status, submit);
-    };
-    return form;
-  }
-  function dayOf(eid) { for (var i = 0; i < DAYS.length; i++) for (var j = 0; j < DAYS[i].events.length; j++) if (DAYS[i].events[j].id === eid) return DAYS[i].date; return ""; }
-
-  // Reply text the guest sends on WhatsApp, with a short code the organiser desk can read back.
-  function replyText(guestId, data) {
-    var lines = ["RSVP · Kainlee Reunion 2027", "Name: " + data.name, ""];
-    var code = [];
-    EVENTS.forEach(function (e) {
-      if (!(e.id in data.events)) return;
-      var n = data.events[e.id];
-      lines.push(e.short + ": " + (n ? "Yes, " + n + (n === 1 ? " person" : " people") : "Not attending"));
-      code.push(e.id + "." + n);
-    });
-    lines.push("");
-    lines.push("Own vehicle: " + (data.vehicles ? data.vehicles : "No"));
-    lines.push("Guest room: " + (data.rooms ? data.rooms + (data.rooms === 1 ? " room" : " rooms") : "Not needed"));
-    if (data.food) lines.push("Food: " + FOOD_LABEL[data.food]);
-    if (data.note) lines.push("Note: " + data.note);
-    var tag = "[" + CODE_TAG + "|g=" + (guestId || "") + "|e=" + code.join(",") + "|v=" + data.vehicles + "|r=" + data.rooms + "|f=" + (data.food || "") +
-      "|n=" + encodeURIComponent(data.name) + "|m=" + encodeURIComponent(data.note || "") + "]";
-    lines.push(""); lines.push(tag);
+    if (r.wellbeing) lines.push("", "How I've been: " + r.wellbeing);
+    if (r.note) lines.push("Note: " + r.note);
+    var ev = EVENTS.filter(function (e) { return r.events[e.id]; }).map(function (e) { return e.id; }).join(",");
+    var enc = encodeURIComponent;
+    lines.push("", "[KR27|g=" + (guestId || "") + "|a=" + (r.attending === "yes" ? "y" : "n") + "|e=" + ev + "|p=" + r.people + "|r=" + (r.room ? 1 : 0) +
+      "|t=" + (r.transport ? 1 : 0) + "|f=" + (r.food || "") + "|n=" + enc(r.name) + "|w=" + enc(r.arrival || "") + "|h=" + enc(r.wellbeing || "") + "|m=" + enc(r.note || "") + "]");
     return lines.join("\n");
   }
   function parseReply(text) {
@@ -433,64 +468,148 @@
     if (!m) return null;
     var parts = {};
     m[1].split("|").forEach(function (p) { var i = p.indexOf("="); if (i > 0) parts[p.slice(0, i)] = p.slice(i + 1); });
-    var data = { events: {}, vehicles: Math.max(0, Math.min(50, parseInt(parts.v, 10) || 0)), rooms: Math.max(0, Math.min(50, parseInt(parts.r, 10) || 0)), food: FOOD_LABEL[parts.f] ? parts.f : "", note: "", name: "" };
-    try { data.note = decodeURIComponent(parts.m || "").slice(0, 600); } catch (e) {}
-    try { data.name = decodeURIComponent(parts.n || "").slice(0, 120); } catch (e) {}
-    (parts.e || "").split(",").forEach(function (pair) {
-      var k = pair.split(".")[0], v = parseInt(pair.split(".")[1], 10) || 0;
-      if (EVENTS.some(function (e) { return e.id === k; })) data.events[k] = Math.max(0, Math.min(50, v));
-    });
-    return { guestId: (parts.g || "").replace(/[^a-z0-9]/g, "").slice(0, 12), data: data };
+    function dec(v, max) { try { return decodeURIComponent(v || "").slice(0, max); } catch (e) { return ""; } }
+    var r = blankReply();
+    r.attending = parts.a === "y" ? "yes" : "no";
+    (parts.e || "").split(",").forEach(function (k) { if (EVENT_BY_ID[k]) r.events[k] = true; });
+    r.people = Math.max(1, Math.min(30, parseInt(parts.p, 10) || 1));
+    r.room = parts.r === "1"; r.transport = parts.t === "1";
+    r.food = FOOD_LABEL[parts.f] !== undefined ? parts.f : "";
+    r.name = dec(parts.n, 120); r.arrival = dec(parts.w, 200); r.wellbeing = dec(parts.h, 800); r.note = dec(parts.m, 600);
+    return { guestId: (parts.g || "").replace(/[^a-z0-9]/g, "").slice(0, 12), reply: r };
   }
 
-  // ---------- Guest view ----------
+  // ---------- Guest RSVP wizard ----------
   function readInvite() {
-    var raw = "";
-    var hash = location.hash || "";
+    var raw = "", hash = location.hash || "";
     if (hash.indexOf("#rsvp/") === 0) raw = hash.slice(6);
     else { try { raw = new URLSearchParams(location.search).get("rsvp") || ""; } catch (e) {} }
     if (!raw) return null;
     try {
       var o = JSON.parse(b64urlDecode(raw));
-      return { g: String(o.g || "").replace(/[^a-z0-9]/g, "").slice(0, 12), n: String(o.n || "").slice(0, 120), e: Array.isArray(o.e) ? o.e.map(String) : null };
+      return { g: String(o.g || "").replace(/[^a-z0-9]/g, "").slice(0, 12), n: String(o.n || "").slice(0, 120), e: Array.isArray(o.e) ? o.e.map(String).filter(function (k) { return EVENT_BY_ID[k]; }) : null };
     } catch (e) { return { g: "", n: "", e: null }; }
   }
+
+  function confetti() {
+    if (reduceMotion) return;
+    var box = h("div", { class: "confetti", "aria-hidden": "true" });
+    var colors = ["#d4af37", "#f0d27a", "#b23a2e", "#2f6b3a", "#f4f0e5"];
+    for (var i = 0; i < 70; i++) {
+      var p = h("i"); p.style.left = Math.random() * 100 + "vw"; p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.2 + Math.random() * 1.8) + "s"; p.style.animationDelay = Math.random() * .6 + "s";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4800);
+  }
+
   function showRsvp(invite) {
     showView("rsvp");
     invite = invite || { g: "", n: "", e: null };
-    $("rsvpTitle").textContent = invite.n ? "Dear " + invite.n + "," : "You're invited";
-    $("rsvpDone").hidden = true;
-    $("rsvpForm").hidden = false;
-    buildReplyForm($("rsvpForm"), {
-      eventIds: invite.e, name: invite.n, nameEditable: true, submitLabel: "Send my reply on WhatsApp",
-      onSubmit: function (data, status) {
-        var text = replyText(invite.g, data);
-        $("rsvpMsg").textContent = text;
-        $("rsvpWa").href = waLink("", text);
-        setStatus($("rsvpCopyStatus"), "");
-        $("rsvpDone").hidden = false;
-        setStatus(status, "Your reply is ready below.", "ok");
-        try { window.open($("rsvpWa").href, "_blank", "noopener"); } catch (e) {}
-        $("rsvpDone").scrollIntoView({ behavior: "smooth", block: "start" });
+    var evIds = invite.e && invite.e.length ? invite.e : EVENTS.map(function (e) { return e.id; });
+    var r = blankReply(); r.name = invite.n || "";
+    $("rsvpTitle").textContent = invite.n ? "Dear " + invite.n + ", how have you been?" : "You're invited home";
+    var steps = ["start", "events", "stay", "word", "done"];
+    var at = 0;
+    function dots() {
+      var d = $("rsvpDots"); clear(d);
+      var total = r.attending === "no" ? 3 : 5, pos = r.attending === "no" ? (at === 0 ? 0 : at === 3 ? 1 : 2) : at;
+      for (var i = 0; i < total; i++) d.appendChild(h("span", { class: i <= pos ? "on" : "" }));
+    }
+    function go(i) { at = i; dots(); render(); $("rsvpStep").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); }
+    function nav(back, nextLabel, onNext) {
+      return h("div", { class: "navrow" }, [
+        back != null ? h("button", { class: "btn ghost", type: "button", text: "Back", onclick: function () { go(back); } }) : h("span"),
+        h("button", { class: "btn gold", type: "button", text: nextLabel, onclick: onNext })]);
+    }
+    function render() {
+      var box = $("rsvpStep"); clear(box);
+      var st = h("div", { class: "step" }); box.appendChild(st);
+      var status = h("div", { class: "status", role: "status" });
+      var s = steps[at];
+      if (s === "start") {
+        st.appendChild(h("p", { style: "margin:0 0 14px", text: "We hope you and your family are keeping well. The Battalion would be delighted to welcome you for Raising Day and the Kainlee Reunion, 01 to 03 January 2027." }));
+        var nameIn = h("input", { type: "text", id: "rName", autocomplete: "name" }); nameIn.value = r.name;
+        nameIn.addEventListener("input", function () { r.name = nameIn.value; });
+        st.appendChild(h("div", { class: "field" }, [h("label", { for: "rName", text: "Your rank and name" }), nameIn]));
+        st.appendChild(h("h3", { text: "Will you join us?" }));
+        var yes = h("button", { class: "choice", type: "button", "aria-pressed": String(r.attending === "yes") }, [h("b", { text: "Yes, I'll be there" }), h("span", { class: "note", text: "Next, pick your events" })]);
+        var no = h("button", { class: "choice", type: "button", "aria-pressed": String(r.attending === "no") }, [h("b", { text: "Sorry, I can't make it" }), h("span", { class: "note", text: "Send the Battalion a word instead" })]);
+        function pick(v) {
+          r.name = nameIn.value.trim().slice(0, 120);
+          if (!r.name) { setStatus(status, "Please add your rank and name first.", "bad"); nameIn.focus(); return; }
+          r.attending = v; go(v === "yes" ? 1 : 3);
+        }
+        yes.addEventListener("click", function () { pick("yes"); });
+        no.addEventListener("click", function () { pick("no"); });
+        st.appendChild(h("div", { class: "choices" }, [yes, no])); st.appendChild(status);
+      } else if (s === "events") {
+        st.appendChild(h("h3", { text: "Tick the events you'll attend" }));
+        DAYS.forEach(function (d) {
+          var evs = d.events.filter(function (e) { return evIds.indexOf(e.id) >= 0; });
+          if (!evs.length) return;
+          st.appendChild(h("div", { class: "note", style: "margin:14px 0 8px;text-transform:uppercase;letter-spacing:.08em", text: d.date }));
+          var grid = h("div", { class: "picks" });
+          evs.forEach(function (e) { grid.appendChild(tickBox(r.events[e.id], e.title, e.when, function (on) { if (on) r.events[e.id] = true; else delete r.events[e.id]; }).el); });
+          st.appendChild(grid);
+        });
+        st.appendChild(h("div", { class: "qrow", style: "margin-top:12px" }, [h("div", null, [h("div", { text: "How many of you are coming, including you?" })]), stepper(r.people, 1, 20, function (v) { r.people = v; }, "People coming")]));
+        st.appendChild(status);
+        st.appendChild(nav(0, "Next", function () { if (!Object.keys(r.events).length) { setStatus(status, "Tick at least one event.", "bad"); return; } go(2); }));
+      } else if (s === "stay") {
+        st.appendChild(h("h3", { text: "Your stay and travel" }));
+        st.appendChild(h("div", { class: "qrow" }, [h("div", { text: "Do you need a guest room?" }), segmented([[false, "No"], [true, "Yes"]], r.room, function (v) { r.room = v; }, "Guest room")]));
+        st.appendChild(h("div", { class: "qrow" }, [h("div", { text: "Do you need transport from the unit?" }), segmented([[false, "No"], [true, "Yes"]], r.transport, function (v) { r.transport = v; }, "Transport")]));
+        var arr = h("input", { type: "text", id: "rArr", placeholder: "For example: 31 Dec, 6 PM, railway station" }); arr.value = r.arrival;
+        arr.addEventListener("input", function () { r.arrival = arr.value.slice(0, 200); });
+        var food = h("select", { id: "rFood" }); FOOD.forEach(function (f) { food.appendChild(h("option", { value: f[0], text: f[1] })); }); food.value = r.food;
+        food.addEventListener("change", function () { r.food = food.value; });
+        st.appendChild(h("div", { class: "grid2", style: "margin-top:12px" }, [
+          h("div", { class: "field" }, [h("label", { for: "rArr", text: "When and where will you arrive?" }), arr]),
+          h("div", { class: "field" }, [h("label", { for: "rFood", text: "Food" }), food])]));
+        st.appendChild(nav(1, "Next", function () { go(3); }));
+      } else if (s === "word") {
+        st.appendChild(h("h3", { text: r.attending === "yes" ? "How have you been?" : "We'll miss you. How have you been?" }));
+        st.appendChild(h("p", { class: "note", style: "margin:0 0 10px", text: "Tell us about your health, your family and what you've been up to. The Battalion would love to hear from you." }));
+        var wb = h("textarea", { id: "rWell", "aria-label": "How you have been" }); wb.value = r.wellbeing;
+        wb.addEventListener("input", function () { r.wellbeing = wb.value.slice(0, 800); });
+        var nt = h("input", { type: "text", id: "rNote" }); nt.value = r.note;
+        nt.addEventListener("input", function () { r.note = nt.value.slice(0, 600); });
+        st.appendChild(h("div", { class: "field" }, [wb]));
+        st.appendChild(h("div", { class: "field" }, [h("label", { for: "rNote", text: "Anything else we should know (optional)" }), nt]));
+        st.appendChild(nav(r.attending === "yes" ? 2 : 0, "Send my reply on WhatsApp", function () {
+          r.wellbeing = wb.value.trim().slice(0, 800); r.note = nt.value.trim().slice(0, 600);
+          go(4); confetti();
+          try { window.open(waLink("", replyText(invite.g, r)), "_blank", "noopener"); } catch (e) {}
+        }));
+      } else {
+        var text = replyText(invite.g, r);
+        st.appendChild(h("h3", { text: r.attending === "yes" ? "Thank you! We can't wait to see you." : "Thank you for letting us know." }));
+        st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "Your reply is ready to send to the organiser on WhatsApp. If WhatsApp didn't open, copy the text below and paste it into your chat with the organiser." }));
+        st.appendChild(h("pre", { class: "msg", text: text }));
+        var cs = h("div", { class: "status", role: "status" });
+        st.appendChild(h("div", { class: "row" }, [
+          h("a", { class: "btn gold", href: waLink("", text), target: "_blank", rel: "noopener", text: "Open WhatsApp" }),
+          h("button", { class: "btn ghost", type: "button", text: "Copy reply", onclick: function () { copyText(text, cs); } }),
+          h("button", { class: "btn ghost", type: "button", text: "Change my answers", onclick: function () { go(0); } })]));
+        st.appendChild(cs);
       }
-    });
+    }
+    go(0);
   }
-  $("rsvpCopy").addEventListener("click", function () { copyText($("rsvpMsg").textContent, $("rsvpCopyStatus")); });
 
   // ---------- Views ----------
   function showView(name) {
-    $("viewHome").hidden = name !== "home";
-    $("viewRsvp").hidden = name !== "rsvp";
-    $("viewDesk").hidden = name !== "desk";
+    $("viewHome").hidden = name !== "home"; $("viewRsvp").hidden = name !== "rsvp"; $("viewDesk").hidden = name !== "desk";
     window.scrollTo(0, 0);
   }
   $("goHome").addEventListener("click", function () { showView("home"); });
   $("homeRsvp").addEventListener("click", function () { showRsvp(readInvite()); });
-  $("howLink").addEventListener("click", function (e) { e.preventDefault(); $("how").scrollIntoView({ behavior: "smooth" }); });
+  $("progLink").addEventListener("click", function (e) { e.preventDefault(); $("programme").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); });
   $("goDesk").addEventListener("click", function () { showView("desk"); openDesk(); });
 
   // ---------- Organiser desk ----------
-  var state = { guests: {}, rsvps: {}, settings: null, db: null, started: false, editing: null };
+  var state = { guests: {}, rsvps: {}, settings: null, db: null, started: false, filter: "all", styleTry: {} };
 
   function openDesk() {
     if (state.started) return;
@@ -500,267 +619,341 @@
     Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
       var db = res[0], user = res[1];
       if (!db) { gateText.textContent = "Sign in to Claude as the organiser to open the desk."; state.started = false; return; }
-      var check = user ? Promise.all([user.isOwner().catch(function () { return false; }), user.canEdit().catch(function () { return false; })]) : Promise.resolve([null, null]);
+      var check = user ? Promise.all([user.isOwner().catch(function () { return null; }), user.canEdit().catch(function () { return null; })]) : Promise.resolve([null, null]);
       check.then(function (r) {
-        if (r[0] === false && r[1] === false) { gateText.textContent = "Only the organiser can open the desk. If you are a guest, use the reply button on the main page."; state.started = false; return; }
-        state.db = db;
-        startListening(db);
+        if (r[0] === false && r[1] === false) { gateText.textContent = "Only the organiser can open the desk. If you are a guest, use the button on the main page to fill in your attendance."; state.started = false; return; }
+        state.db = db; listen(db);
       });
     });
   }
 
-  function startListening(db) {
-    var gateText = $("deskGateText");
-    var got = { guests: false, rsvps: false, settings: false };
-    var timer = setTimeout(function () {
-      if (!(got.guests && got.rsvps && got.settings)) gateText.textContent = "The guest list is taking a while to load. Check your connection; it will appear here as soon as it arrives.";
-    }, 10000);
+  function listen(db) {
+    var gateText = $("deskGateText"), got = { g: false, r: false, s: false };
+    var timer = setTimeout(function () { if (!(got.g && got.r && got.s)) gateText.textContent = "The guest list is taking a while to load. Check your connection; it will appear here as soon as it arrives."; }, 10000);
     function ready() {
-      if (got.guests && got.rsvps && got.settings) {
-        clearTimeout(timer);
-        $("deskGate").hidden = true; $("deskBody").hidden = false;
-        renderAll();
-      }
+      if (got.g && got.r && got.s && $("deskBody").hidden) { clearTimeout(timer); $("deskGate").hidden = true; $("deskBody").hidden = false; renderGreeting(); }
+      if (!$("deskBody").hidden) renderAll();
     }
-    function fail(err) {
-      clearTimeout(timer);
-      gateText.textContent = "The desk couldn't load the guest list (" + ((err && err.message) || "no access") + "). Only the organiser can open it.";
-    }
+    function fail(err) { clearTimeout(timer); gateText.textContent = "The desk couldn't load the guest list (" + ((err && err.message) || "no access") + "). Only the organiser can open it."; }
     db.collection("guests").onSnapshot(function (snap) {
-      var next = {};
-      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.id) next[v.id] = v; });
-      state.guests = next; got.guests = true; ready(); if (!$("deskBody").hidden) renderAll();
+      var next = {}; snap.docs.forEach(function (d) { var v = d.data(); if (v && v.id) next[v.id] = v; });
+      state.guests = next; got.g = true; ready();
     }, fail);
     db.collection("rsvps").onSnapshot(function (snap) {
-      var next = {};
-      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.guestId) next[v.guestId] = v; });
-      state.rsvps = next; got.rsvps = true; ready(); if (!$("deskBody").hidden) renderAll();
+      var next = {}; snap.docs.forEach(function (d) { var v = d.data(); if (v && v.guestId) next[v.guestId] = v; });
+      state.rsvps = next; got.r = true; ready();
     }, fail);
     db.doc("settings/main").onSnapshot(function (snap) {
-      state.settings = snap.exists ? snap.data() : null;
-      if (!snap.exists && snap.metadata && snap.metadata.fromCache) return; // wait for the server
-      got.settings = true; ready(); renderGreeting();
+      if (!snap.exists && snap.metadata && snap.metadata.fromCache) return;
+      state.settings = snap.exists ? snap.data() : null; got.s = true; ready(); renderGreeting();
     }, fail);
   }
 
-  // tabs
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
-    t.addEventListener("click", function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-panel]"), function (p) { p.hidden = p.getAttribute("data-panel") !== t.getAttribute("data-tab"); });
-    });
+    t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab")); });
   });
+  function selectTab(name) {
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (o) { o.setAttribute("aria-selected", String(o.getAttribute("data-tab") === name)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-panel]"), function (p) { p.hidden = p.getAttribute("data-panel") !== name; });
+    if (name === "dash") renderDash();
+  }
 
   function sortedGuests() {
-    return Object.keys(state.guests).map(function (k) { return state.guests[k]; })
-      .sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
+    return Object.keys(state.guests).map(function (k) { return state.guests[k]; }).sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
   }
   function settings() {
     var s = state.settings || {};
-    return { template: s.template || DEFAULT_TEMPLATE, sign: s.sign || "The Reunion Committee", link: s.link || "" };
+    return { style: s.style || "warm", custom: s.custom || "", sign: s.sign || DEFAULT_SIGN, link: s.link || "" };
+  }
+  function styleText(id) {
+    var s = settings();
+    if (id === "custom") return s.custom || STYLES[0].text;
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].id === id) return STYLES[i].text;
+    return STYLES[0].text;
   }
   function inviteLink(g) {
     var base = settings().link.replace(/#.*$/, "");
-    var payload = b64urlEncode(JSON.stringify({ g: g.id, n: guestLabel(g), e: g.events }));
-    return base ? base + "#rsvp/" + payload : "";
+    var p = { g: g.id, n: guestLabel(g) };
+    if (g.events && g.events.length && g.events.length < EVENTS.length) p.e = g.events;
+    return base ? base + "#rsvp/" + b64urlEncode(JSON.stringify(p)) : "";
   }
-  function greetingFor(g) {
+  function greetingFor(g, styleId) {
     var s = settings();
-    var link = inviteLink(g) || "(add the page link on the Greeting tab)";
-    return s.template.split("{name}").join(guestLabel(g)).split("{link}").join(link).split("{sign}").join(s.sign);
+    return styleText(styleId || s.style).split("{name}").join(guestLabel(g)).split("{link}").join(inviteLink(g) || "(add the page link on the Greeting tab)")
+      .split("{programme}").join(programmeText()).split("{sign}").join(s.sign);
+  }
+  function replyOf(g) { return state.rsvps[g.id] || null; }
+  function statusPill(g) {
+    var r = replyOf(g);
+    if (!r) return h("span", { class: "pill wait", text: "Awaiting reply" });
+    return r.attending === "yes" ? h("span", { class: "pill ok", text: "Coming" + (r.people > 1 ? " · " + r.people : "") }) : h("span", { class: "pill no", text: "Not coming" });
   }
 
-  function renderAll() { renderEventChecks(); renderGuests(); renderDash(); renderReplyGuestSelect(); }
+  function renderAll() { renderDash(); renderGuests(); }
 
-  // --- Guests tab ---
-  function renderEventChecks() {
-    var box = $("gEvents");
-    if (box.childNodes.length) return;
-    EVENTS.forEach(function (e) {
-      var cb = h("input", { type: "checkbox", value: e.id, checked: true });
-      box.appendChild(h("label", null, [cb, h("span", null, [e.title + " ", h("span", { class: "note", text: "· " + dayOf(e.id) })])]));
+  // --- Dashboard ---
+  function countUp(el, to) {
+    var from = parseInt(el.getAttribute("data-v") || "0", 10); el.setAttribute("data-v", String(to));
+    if (reduceMotion || from === to) { el.textContent = String(to); return; }
+    var t0 = performance.now();
+    (function step(t) { var k = Math.min(1, (t - t0) / 700); el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  var statEls = {};
+  function renderDash() {
+    if ($("deskBody").hidden) return;
+    var gs = sortedGuests(), coming = gs.filter(function (g) { var r = replyOf(g); return r && r.attending === "yes"; });
+    var notComing = gs.filter(function (g) { var r = replyOf(g); return r && r.attending === "no"; });
+    var people = 0, roomsNeed = 0, roomsGiven = 0, veh = 0;
+    coming.forEach(function (g) { var r = replyOf(g); people += r.people || 1; if (r.room) { roomsNeed++; if (g.roomNo) roomsGiven++; } if (g.vehicleNo) veh++; });
+    var defs = [["guests", gs.length, "Guests invited"], ["coming", coming.length, "Coming"], ["people", people, "People expected"],
+      ["await", gs.length - coming.length - notComing.length, "Awaiting reply"], ["rooms", roomsGiven + " / " + roomsNeed, "Rooms allotted / needed"], ["veh", veh, "Vehicles allotted"]];
+    var stats = $("stats");
+    defs.forEach(function (d) {
+      if (!statEls[d[0]]) {
+        statEls[d[0]] = h("div", { class: "num", text: "0" });
+        stats.appendChild(h("div", { class: "card stat" }, [statEls[d[0]], h("div", { class: "lbl", text: d[2] })]));
+      }
+      if (typeof d[1] === "number") countUp(statEls[d[0]], d[1]); else statEls[d[0]].textContent = d[1];
+    });
+
+    var bars = $("evBars"); clear(bars);
+    var maxP = 1, rows = EVENTS.map(function (e) {
+      var invited = gs.filter(function (g) { return (g.events || []).indexOf(e.id) >= 0; });
+      var p = 0, hh = 0;
+      invited.forEach(function (g) { var r = replyOf(g); if (r && r.attending === "yes" && r.events && r.events[e.id]) { p += r.people || 1; hh++; } });
+      if (p > maxP) maxP = p;
+      return { e: e, p: p, hh: hh, invited: invited.length };
+    });
+    rows.forEach(function (x) {
+      var fill = h("span");
+      bars.appendChild(h("div", { class: "evbar" }, [
+        h("div", { class: "top" }, [h("div", null, [h("b", { text: x.e.title }), h("div", { class: "note", text: DAY_OF[x.e.id].dshort + " · " + x.e.when + " · " + x.hh + " of " + x.invited + " invited guests" })]),
+          h("div", { class: "cnt", text: x.p + (x.p === 1 ? " person" : " people") })]),
+        h("div", { class: "bar" }, [fill])]));
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = Math.round(x.p / maxP * 100) + "%"; }); });
+    });
+
+    var fbox = $("boardFilters"); clear(fbox);
+    [["all", "All"], ["coming", "Coming"], ["await", "Awaiting"], ["noroom", "Room still to allot"], ["noveh", "Vehicle still to allot"]].forEach(function (f) {
+      fbox.appendChild(h("button", { class: "chip", type: "button", "aria-pressed": String(state.filter === f[0]), text: f[1], onclick: function () { state.filter = f[0]; renderDash(); } }));
+    });
+    var board = $("board"); clear(board);
+    var list = gs.filter(function (g) {
+      var r = replyOf(g);
+      if (state.filter === "coming") return r && r.attending === "yes";
+      if (state.filter === "await") return !r;
+      if (state.filter === "noroom") return r && r.attending === "yes" && r.room && !g.roomNo;
+      if (state.filter === "noveh") return r && r.attending === "yes" && r.transport && !g.vehicleNo;
+      return true;
+    });
+    if (!list.length) board.appendChild(h("div", { class: "card empty", text: gs.length ? "No guest fits this filter." : "No guests yet. Add them on the Guests tab." }));
+    list.forEach(function (g) { board.appendChild(guestCard(g, true)); });
+
+    var words = $("wordsList"); clear(words);
+    var said = gs.filter(function (g) { var r = replyOf(g); return r && (r.wellbeing || r.note); });
+    if (!said.length) words.textContent = "Nothing yet. What guests write about how they've been will show here.";
+    said.forEach(function (g) {
+      var r = replyOf(g);
+      words.appendChild(h("div", { class: "ev" }, [h("div", { style: "color:var(--text);font-weight:600", text: guestLabel(g) }),
+        r.wellbeing ? h("div", { text: r.wellbeing }) : null, r.note ? h("div", { class: "note", text: "Note: " + r.note }) : null]));
     });
   }
-  function formEvents() {
-    return Array.prototype.filter.call($("gEvents").querySelectorAll("input"), function (i) { return i.checked; }).map(function (i) { return i.value; });
-  }
-  function resetGuestForm() {
-    state.editing = null;
-    $("gName").value = ""; $("gRank").value = ""; $("gPhone").value = "";
-    Array.prototype.forEach.call($("gEvents").querySelectorAll("input"), function (i) { i.checked = true; });
-    $("gFormTitle").textContent = "Add a guest"; $("gSave").textContent = "Add guest"; $("gCancel").hidden = true;
-  }
-  $("gCancel").addEventListener("click", function () { resetGuestForm(); setStatus($("gStatus"), ""); });
-  $("guestForm").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var st = $("gStatus");
-    var name = $("gName").value.trim().slice(0, 120);
-    if (!name) { setStatus(st, "Add the guest's name first.", "bad"); $("gName").focus(); return; }
-    var evs = formEvents();
-    if (!evs.length) { setStatus(st, "Tick at least one event.", "bad"); return; }
-    var existing = state.editing && state.guests[state.editing];
-    var g = { id: existing ? existing.id : newId(), name: name, rank: $("gRank").value.trim().slice(0, 60), phone: $("gPhone").value.trim().slice(0, 30), events: evs,
-      added: existing ? existing.added || Date.now() : Date.now(), updated: Date.now() };
-    $("gSave").disabled = true;
-    state.db.doc("guests/" + g.id).set(g).then(function () {
-      setStatus(st, (existing ? "Saved changes for " : "Added ") + name + ".", "ok");
-      resetGuestForm();
-    }, function (err) { setStatus(st, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
-      .then(function () { $("gSave").disabled = false; });
-  });
-  $("gSearch").addEventListener("input", function () { renderGuests(); });
 
+  function guestCard(g, onBoard) {
+    var r = replyOf(g);
+    var evChips = h("div", { class: "chips" });
+    if (r && r.attending === "yes") EVENTS.forEach(function (e) { if (r.events && r.events[e.id]) evChips.appendChild(h("span", { class: "tag", text: e.short })); });
+    var kv = h("dl", { class: "kv" });
+    function add(k, v, warn) { kv.appendChild(h("dt", { text: k })); kv.appendChild(h("dd", { class: warn ? "warn" : "", text: v })); }
+    if (r && r.attending === "yes") {
+      add("Room", g.roomNo ? g.roomNo + (g.roomUnit ? ", " + g.roomUnit : "") : (r.room ? "Needs a room, not allotted yet" : "Not needed"), r.room && !g.roomNo);
+      add("Vehicle", g.vehicleNo ? g.vehicleNo : (r.transport ? "Needs transport, not allotted yet" : "Not needed"), r.transport && !g.vehicleNo);
+      if (g.vehicleNo || g.driverName) add("Driver", (g.driverName || "Not named yet") + (g.driverPhone ? " · " + g.driverPhone : ""), !g.driverName);
+      if (r.arrival) add("Arrival", r.arrival);
+      if (r.food) add("Food", FOOD_LABEL[r.food]);
+    } else if (g.roomNo || g.vehicleNo) {
+      if (g.roomNo) add("Room", g.roomNo + (g.roomUnit ? ", " + g.roomUnit : ""));
+      if (g.vehicleNo) add("Vehicle", g.vehicleNo + (g.driverName ? " · " + g.driverName : ""));
+    }
+    var status = h("div", { class: "status", role: "status" });
+    var shareBox = h("div", { hidden: true });
+    var actions = h("div", { class: "actions" }, [
+      h("button", { class: "btn ghost small", type: "button", text: "Edit", onclick: function () { openEditor(g.id); } })]);
+    if (!onBoard) {
+      actions.insertBefore(h("button", { class: "btn gold small", type: "button", text: "Send greeting", onclick: function () { showShare(g, shareBox, status); } }), actions.firstChild);
+      var rm = h("button", { class: "btn danger small", type: "button", text: "Remove" });
+      rm.addEventListener("click", function () {
+        if (rm.getAttribute("data-armed") !== "1") { rm.setAttribute("data-armed", "1"); rm.textContent = "Tap again to remove"; setTimeout(function () { rm.removeAttribute("data-armed"); rm.textContent = "Remove"; }, 4000); return; }
+        rm.disabled = true;
+        Promise.all([state.db.doc("guests/" + g.id).delete(), r ? state.db.doc("rsvps/" + g.id).delete() : Promise.resolve()])
+          .catch(function (err) { rm.disabled = false; setStatus(status, "Couldn't remove: " + ((err && err.message) || "try again"), "bad"); });
+      });
+      actions.appendChild(rm);
+    }
+    return h("div", { class: "card gcard", "data-gid": g.id }, [
+      h("div", { class: "head" }, [h("div", null, [h("div", { class: "name", text: guestLabel(g) }),
+        h("div", { class: "meta", text: [g.category, g.phone].filter(Boolean).join(" · ") || " " })]), statusPill(g)]),
+      evChips.childNodes.length ? evChips : null, kv.childNodes.length ? kv : null, actions, shareBox, status]);
+  }
+
+  function showShare(g, box, status) {
+    if (!settings().link) { setStatus(status, "Add the page link on the Greeting tab first, so the message carries the guest's personal link.", "bad"); return; }
+    var order = [settings().style].concat(STYLES.map(function (s) { return s.id; }).filter(function (id) { return id !== settings().style; }));
+    var idx = state.styleTry[g.id] || 0;
+    clear(box);
+    var ta = h("textarea", { "aria-label": "Greeting for " + guestLabel(g), style: "min-height:260px;margin-bottom:10px" });
+    ta.value = greetingFor(g, order[idx % order.length]);
+    var wa = h("a", { class: "btn gold small", target: "_blank", rel: "noopener", text: "Open in WhatsApp" });
+    function sync() { wa.href = waLink(g.phone, ta.value); }
+    ta.addEventListener("input", sync); sync();
+    box.appendChild(ta);
+    box.appendChild(h("div", { class: "row" }, [wa,
+      h("button", { class: "btn ghost small", type: "button", text: "Another wording", onclick: function () { state.styleTry[g.id] = idx + 1; showShare(g, box, status); } }),
+      h("button", { class: "btn ghost small", type: "button", text: "Copy", onclick: function () { copyText(ta.value, status); } })]));
+    if (!digits(g.phone)) box.appendChild(h("p", { class: "note", style: "margin:8px 0 0", text: "No number saved for this guest, so WhatsApp will ask you to pick the chat." }));
+    box.hidden = false;
+  }
+
+  // --- Guests tab ---
+  $("gSearch").addEventListener("input", function () { renderGuests(); });
+  $("addGuestBtn").addEventListener("click", function () { openEditor(null); });
   function renderGuests() {
     var list = $("guestList"); clear(list);
     var q = $("gSearch").value.trim().toLowerCase();
     var gs = sortedGuests().filter(function (g) { return !q || guestLabel(g).toLowerCase().indexOf(q) >= 0; });
-    if (!gs.length) { list.appendChild(h("div", { class: "card empty", text: q ? "No guest matches that name." : "No guests yet. Add your first guest above." })); return; }
-    gs.forEach(function (g) {
-      var r = state.rsvps[g.id];
-      var pill = r ? h("span", { class: "pill ok", text: "Replied" }) : h("span", { class: "pill wait", text: "Waiting" });
-      var evNames = (g.events || []).map(function (id) { var e = EVENTS.filter(function (x) { return x.id === id; })[0]; return e ? e.short : ""; }).filter(Boolean);
-      var status = h("div", { class: "status", role: "status" });
-      var msgBox = h("div", { hidden: true, style: "grid-column:1/-1" });
-      var row = h("div", { class: "card gitem" }, [
-        h("div", null, [h("div", { class: "name" }, [guestLabel(g), pill]),
-          h("div", { class: "meta", text: (g.phone ? g.phone + " · " : "") + evNames.length + " of " + EVENTS.length + " events" })]),
-        h("div", { class: "actions" }, [
-          h("button", { class: "btn gold small", type: "button", text: "Share on WhatsApp", onclick: function () {
-            if (!settings().link) { setStatus(status, "Add the page link on the Greeting tab first, so the message carries the guest's RSVP link.", "bad"); return; }
-            var text = greetingFor(g);
-            clear(msgBox);
-            var a = h("a", { class: "btn gold small", href: waLink(g.phone, text), target: "_blank", rel: "noopener", text: "Open in WhatsApp" });
-            msgBox.appendChild(h("pre", { class: "msg", text: text }));
-            msgBox.appendChild(h("div", { class: "row" }, [a, h("button", { class: "btn ghost small", type: "button", text: "Copy message", onclick: function () { copyText(text, status); } })]));
-            msgBox.hidden = false;
-            try { window.open(a.href, "_blank", "noopener"); } catch (e) {}
-          } }),
-          h("button", { class: "btn ghost small", type: "button", text: "Edit", onclick: function () {
-            state.editing = g.id;
-            $("gName").value = g.name || ""; $("gRank").value = g.rank || ""; $("gPhone").value = g.phone || "";
-            Array.prototype.forEach.call($("gEvents").querySelectorAll("input"), function (i) { i.checked = (g.events || []).indexOf(i.value) >= 0; });
-            $("gFormTitle").textContent = "Edit " + guestLabel(g); $("gSave").textContent = "Save changes"; $("gCancel").hidden = false;
-            $("guestForm").scrollIntoView({ behavior: "smooth" }); $("gName").focus();
-          } }),
-          h("button", { class: "btn danger small", type: "button", text: "Remove", onclick: function (ev) {
-            var btn = ev.currentTarget;
-            if (btn.getAttribute("data-armed") !== "1") { btn.setAttribute("data-armed", "1"); btn.textContent = "Tap again to remove"; setTimeout(function () { btn.removeAttribute("data-armed"); btn.textContent = "Remove"; }, 4000); return; }
-            btn.disabled = true;
-            Promise.all([state.db.doc("guests/" + g.id).delete(), r ? state.db.doc("rsvps/" + g.id).delete() : Promise.resolve()])
-              .catch(function (err) { btn.disabled = false; setStatus(status, "Couldn't remove: " + ((err && err.message) || "try again"), "bad"); });
-          } })
-        ]),
-        msgBox, h("div", { style: "grid-column:1/-1" }, [status])
-      ]);
-      list.appendChild(row);
-    });
+    if (!gs.length) { list.appendChild(h("div", { class: "card empty", text: q ? "No guest matches that name." : "No guests yet. Tap Add a guest to start your list." })); return; }
+    gs.forEach(function (g) { list.appendChild(guestCard(g, false)); });
   }
 
-  // --- Dashboard ---
-  function renderDash() {
-    var gs = sortedGuests();
-    var replied = gs.filter(function (g) { return state.rsvps[g.id]; });
-    var vehicles = 0, rooms = 0;
-    replied.forEach(function (g) { var r = state.rsvps[g.id]; vehicles += r.vehicles || 0; rooms += r.rooms || 0; });
-    var stats = $("stats"); clear(stats);
-    [[gs.length, "Guests invited"], [replied.length, "Replied"], [vehicles, "Vehicles coming"], [rooms, "Guest rooms needed"]].forEach(function (s) {
-      stats.appendChild(h("div", { class: "card stat" }, [h("div", { class: "num", text: String(s[0]) }), h("div", { class: "lbl", text: s[1] })]));
-    });
+  // The editor: guest details, their reply, and the room / vehicle allotment, all in one place.
+  function openEditor(gid, prefillReply) {
+    selectTab("guests");
+    var host = $("editorHost"); clear(host);
+    var g = gid ? state.guests[gid] : null;
+    var isNew = !g;
+    g = g ? JSON.parse(JSON.stringify(g)) : { id: newId(), name: "", rank: "", category: "", phone: "", events: EVENTS.map(function (e) { return e.id; }) };
+    var existing = gid ? state.rsvps[gid] : null;
+    var rep = prefillReply ? JSON.parse(JSON.stringify(prefillReply)) : existing ? JSON.parse(JSON.stringify(existing)) : blankReply();
+    if (!rep.events) rep.events = {};
+    var replyState = rep.attending || "";
 
-    var t = $("dashTable"); clear(t);
-    t.appendChild(h("thead", null, [h("tr", null, [h("th", { text: "Event" }), h("th", { class: "n", text: "People coming" }), h("th", { class: "n", text: "Replied" }), h("th", { class: "n", text: "Waiting" })])]));
-    var body = h("tbody");
-    EVENTS.forEach(function (e) {
-      var invited = gs.filter(function (g) { return (g.events || []).indexOf(e.id) >= 0; });
-      var people = 0, rep = 0, yes = 0;
-      invited.forEach(function (g) { var r = state.rsvps[g.id]; if (r) { rep++; var n = (r.events || {})[e.id] || 0; people += n; if (n) yes++; } });
-      var pct = invited.length ? Math.round(rep / invited.length * 100) : 0;
-      body.appendChild(h("tr", null, [
-        h("td", null, [h("div", { text: e.title }), h("div", { class: "note", text: dayOf(e.id) + " · " + e.when + " · " + yes + " of " + invited.length + " invited coming" }), h("div", { class: "bar" }, [h("span", { style: "width:" + pct + "%" })])]),
-        h("td", { class: "n", text: String(people) }), h("td", { class: "n", text: String(rep) }), h("td", { class: "n", text: String(invited.length - rep) })
-      ]));
-    });
-    t.appendChild(body);
+    function input(id, label, val, type, ph) {
+      var el = h("input", { type: type || "text", id: id, autocomplete: "off", placeholder: ph || null }); el.value = val || "";
+      return { el: el, wrap: h("div", { class: "field" }, [h("label", { for: id, text: label }), el]) };
+    }
+    var fName = input("eName", "Name", g.name), fRank = input("eRank", "Rank", g.rank), fPhone = input("ePhone", "WhatsApp number with country code", g.phone, "tel", "+91 98xxxxxxxx");
+    var fCat = h("select", { id: "eCat" }); CATEGORIES.forEach(function (c) { fCat.appendChild(h("option", { value: c, text: c || "Choose" })); }); fCat.value = g.category || "";
+    var invited = {}; (g.events || []).forEach(function (k) { invited[k] = true; });
+    var invBox = h("div", { class: "picks" });
+    EVENTS.forEach(function (e) { invBox.appendChild(tickBox(invited[e.id], e.title, DAY_OF[e.id].dshort + " · " + e.when, function (on) { invited[e.id] = on; }).el); });
 
-    var pend = $("pendingList"); clear(pend);
-    var waiting = gs.filter(function (g) { return !state.rsvps[g.id]; });
-    if (!gs.length) pend.textContent = "Add guests on the Guests tab to see who still needs to reply.";
-    else if (!waiting.length) pend.textContent = "Everyone has replied.";
-    else pend.textContent = waiting.map(guestLabel).join(", ");
+    // reply section
+    var repBox = h("div");
+    function renderRep() {
+      clear(repBox);
+      if (replyState !== "yes") return;
+      var evs = h("div", { class: "picks", style: "margin-bottom:12px" });
+      EVENTS.forEach(function (e) { evs.appendChild(tickBox(rep.events[e.id], e.title, DAY_OF[e.id].dshort + " · " + e.when, function (on) { if (on) rep.events[e.id] = true; else delete rep.events[e.id]; }).el); });
+      repBox.appendChild(h("label", { text: "Events they will attend" })); repBox.appendChild(evs);
+      repBox.appendChild(h("div", { class: "qrow" }, [h("div", { text: "People coming" }), stepper(rep.people || 1, 1, 20, function (v) { rep.people = v; }, "People coming")]));
+      repBox.appendChild(h("div", { class: "qrow" }, [h("div", { text: "Guest room needed" }), segmented([[false, "No"], [true, "Yes"]], !!rep.room, function (v) { rep.room = v; }, "Guest room")]));
+      repBox.appendChild(h("div", { class: "qrow" }, [h("div", { text: "Transport needed" }), segmented([[false, "No"], [true, "Yes"]], !!rep.transport, function (v) { rep.transport = v; }, "Transport")]));
+      var arr = input("eArr", "Arrival", rep.arrival); arr.el.addEventListener("input", function () { rep.arrival = arr.el.value.slice(0, 200); });
+      var food = h("select", { id: "eFood" }); FOOD.forEach(function (f) { food.appendChild(h("option", { value: f[0], text: f[1] })); }); food.value = rep.food || "";
+      food.addEventListener("change", function () { rep.food = food.value; });
+      repBox.appendChild(h("div", { class: "grid2", style: "margin-top:10px" }, [arr.wrap, h("div", { class: "field" }, [h("label", { for: "eFood", text: "Food" }), food])]));
+    }
+    var wb = h("textarea", { id: "eWell", style: "min-height:70px" }); wb.value = rep.wellbeing || "";
+    var nt = input("eNote", "Note", rep.note);
 
-    var notes = $("notesList"); clear(notes);
-    var food = {}; replied.forEach(function (g) { var f = state.rsvps[g.id].food; if (f) food[f] = (food[f] || 0) + 1; });
-    var foodLine = Object.keys(food).map(function (k) { return FOOD_LABEL[k] + ": " + food[k]; }).join(" · ");
-    if (foodLine) notes.appendChild(h("p", { style: "margin:0 0 10px", text: "Households by food: " + foodLine }));
-    var withNotes = replied.filter(function (g) { return state.rsvps[g.id].note; });
-    withNotes.forEach(function (g) {
-      notes.appendChild(h("div", { class: "ev" }, [h("div", { style: "color:var(--text)", text: guestLabel(g) }), h("div", { text: state.rsvps[g.id].note })]));
-    });
-    if (!foodLine && !withNotes.length) notes.textContent = "Nothing yet.";
-  }
+    // allotment
+    var fRoom = input("eRoom", "Guest room allotted", g.roomNo, "text", "For example: Room 4"), fUnit = input("eUnit", "In which unit", g.roomUnit, "text", "For example: Alpha Coy lines");
+    var fVeh = input("eVeh", "Vehicle allotted", g.vehicleNo, "text", "Vehicle number or type"), fDrv = input("eDrv", "Driver's name", g.driverName), fDrvP = input("eDrvP", "Driver's phone (optional)", g.driverPhone, "tel");
 
-  // --- Replies ---
-  function renderReplyGuestSelect() {
-    var sel = $("replyGuest");
-    var current = sel.value;
-    clear(sel);
-    sel.appendChild(h("option", { value: "", text: "Choose a guest" }));
-    sortedGuests().forEach(function (g) { sel.appendChild(h("option", { value: g.id, text: guestLabel(g) + (state.rsvps[g.id] ? " (replied)" : "") })); });
-    if (current && state.guests[current]) sel.value = current;
-    if (!$("replyForm").childNodes.length) renderReplyForm(null);
-  }
-  function renderReplyForm(prefill) {
-    var gid = $("replyGuest").value; var form = $("replyForm");
-    if (!gid || !state.guests[gid]) { clear(form); form.appendChild(h("p", { class: "muted", text: "Choose a guest to enter or change their reply." })); return; }
-    var g = state.guests[gid];
-    buildReplyForm(form, {
-      eventIds: g.events, initial: prefill || state.rsvps[gid] || null, submitLabel: "Save reply",
-      onSubmit: function (data, status, btn) {
-        var rec = { guestId: gid, events: data.events, vehicles: data.vehicles, rooms: data.rooms, food: data.food, note: data.note, updated: Date.now() };
-        btn.disabled = true;
-        state.db.doc("rsvps/" + gid).set(rec).then(function () { setStatus(status, "Saved the reply for " + guestLabel(g) + ".", "ok"); },
-          function (err) { setStatus(status, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
-          .then(function () { btn.disabled = false; });
+    var status = h("div", { class: "status", role: "status" });
+    var save = h("button", { class: "btn gold", type: "submit", text: isNew ? "Add guest" : "Save changes" });
+    var form = h("form", { novalidate: true }, [
+      h("div", { class: "row", style: "justify-content:space-between;margin-bottom:12px" }, [h("h3", { style: "margin:0", text: isNew ? "Add a guest" : "Edit " + guestLabel(g) }),
+        h("button", { class: "btn ghost small", type: "button", text: "Close", onclick: function () { clear(host); } })]),
+      h("fieldset", null, [h("legend", { text: "Guest details" }),
+        h("div", { class: "grid2" }, [fRank.wrap, fName.wrap, h("div", { class: "field" }, [h("label", { for: "eCat", text: "Category" }), fCat]), fPhone.wrap]),
+        h("label", { text: "Invited to" }), invBox, h("div", { style: "height:12px" })]),
+      h("fieldset", null, [h("legend", { text: "Their reply" }),
+        h("div", { class: "field" }, [segmented([["", "No reply yet"], ["yes", "Coming"], ["no", "Not coming"]], replyState, function (v) { replyState = v; renderRep(); }, "Reply")]),
+        repBox,
+        h("div", { class: "field" }, [h("label", { for: "eWell", text: "How they have been (their words)" }), wb]), nt.wrap]),
+      h("fieldset", null, [h("legend", { text: "Room and vehicle allotment" }),
+        h("div", { class: "grid2" }, [fRoom.wrap, fUnit.wrap, fVeh.wrap, fDrv.wrap, fDrvP.wrap])]),
+      h("div", { class: "row" }, [save]), status]);
+    renderRep();
+    if (prefillReply) setStatus(status, "Reply read from WhatsApp. Check it and press Save changes.", "ok");
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = fName.el.value.trim().slice(0, 120);
+      if (!name) { setStatus(status, "Add the guest's name first.", "bad"); fName.el.focus(); return; }
+      var evs = EVENTS.map(function (e) { return e.id; }).filter(function (k) { return invited[k]; });
+      if (!evs.length) { setStatus(status, "Tick at least one event the guest is invited to.", "bad"); return; }
+      var rec = { id: g.id, name: name, rank: fRank.el.value.trim().slice(0, 60), category: fCat.value, phone: fPhone.el.value.trim().slice(0, 30), events: evs,
+        roomNo: fRoom.el.value.trim().slice(0, 60), roomUnit: fUnit.el.value.trim().slice(0, 80), vehicleNo: fVeh.el.value.trim().slice(0, 60),
+        driverName: fDrv.el.value.trim().slice(0, 80), driverPhone: fDrvP.el.value.trim().slice(0, 30), added: g.added || Date.now(), updated: Date.now() };
+      var writes = [state.db.doc("guests/" + g.id).set(rec)];
+      if (replyState === "") { if (existing) writes.push(state.db.doc("rsvps/" + g.id).delete()); }
+      else {
+        var evMap = {}; if (replyState === "yes") Object.keys(rep.events).forEach(function (k) { if (EVENT_BY_ID[k]) evMap[k] = true; });
+        writes.push(state.db.doc("rsvps/" + g.id).set({ guestId: g.id, attending: replyState, events: evMap, people: replyState === "yes" ? (rep.people || 1) : 0,
+          room: replyState === "yes" && !!rep.room, transport: replyState === "yes" && !!rep.transport, arrival: (rep.arrival || "").trim(), food: rep.food || "",
+          wellbeing: wb.value.trim().slice(0, 800), note: nt.el.value.trim().slice(0, 600), updated: Date.now() }));
       }
+      save.disabled = true;
+      Promise.all(writes).then(function () { setStatus(status, (isNew ? "Added " : "Saved ") + name + ".", "ok"); setTimeout(function () { if (host.contains(form)) clear(host); }, 1200); },
+        function (err) { setStatus(status, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
+        .then(function () { save.disabled = false; });
     });
+    host.appendChild(h("div", { class: "card editor", style: "margin-bottom:16px" }, [form]));
+    host.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    if (isNew) fRank.el.focus();
   }
-  $("replyGuest").addEventListener("change", function () { renderReplyForm(null); });
+
+  // --- Paste a reply ---
   $("pasteRead").addEventListener("click", function () {
-    var st = $("pasteStatus");
-    var parsed = parseReply($("pasteBox").value);
-    if (!parsed) { setStatus(st, "This doesn't look like an RSVP from the page. Enter it by hand below instead.", "bad"); return; }
+    var st = $("pasteStatus"), parsed = parseReply($("pasteBox").value);
+    if (!parsed) { setStatus(st, "This doesn't look like a reply from the page. You can enter it by hand with Edit on the Guests tab.", "bad"); return; }
     var gid = parsed.guestId && state.guests[parsed.guestId] ? parsed.guestId : "";
-    if (!gid && parsed.data.name) {
-      var nm = parsed.data.name.toLowerCase();
+    if (!gid && parsed.reply.name) {
+      var nm = parsed.reply.name.toLowerCase();
       var hit = sortedGuests().filter(function (g) { return guestLabel(g).toLowerCase() === nm || (g.name || "").toLowerCase() === nm; });
       if (hit.length === 1) gid = hit[0].id;
     }
-    $("replyGuest").value = gid;
-    if (gid) {
-      renderReplyForm(parsed.data);
-      setStatus(st, "Matched to " + guestLabel(state.guests[gid]) + ". Check it below and press Save reply.", "ok");
-    } else {
-      setStatus(st, "Read the reply from " + (parsed.data.name || "a guest") + ", but couldn't match a guest on your list. Choose the guest below, then save.", "bad");
-      var once = function () { $("replyGuest").removeEventListener("change", once); renderReplyForm(parsed.data); };
-      $("replyGuest").addEventListener("change", once);
-      renderReplyForm(null);
-    }
-    $("replyForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (gid) { setStatus(st, "Matched to " + guestLabel(state.guests[gid]) + ".", "ok"); $("pasteBox").value = ""; openEditor(gid, parsed.reply); }
+    else setStatus(st, "Read the reply from " + (parsed.reply.name || "a guest") + ", but they aren't on your guest list. Add them on the Guests tab first, then paste the reply again.", "bad");
   });
 
   // --- Greeting ---
-  var greetingDirty = false;
-  ["tTemplate", "tSign", "tLink"].forEach(function (id) { $(id).addEventListener("input", function () { greetingDirty = true; }); });
+  var greetingDirty = false, chosenStyle = "warm";
+  ["tTemplate", "tSign", "tLink"].forEach(function (id) { $(id).addEventListener("input", function () { greetingDirty = true; if (id === "tTemplate" && chosenStyle !== "custom") { chosenStyle = "custom"; renderStyleChips(); } }); });
+  function renderStyleChips() {
+    var box = $("styleChips"); clear(box);
+    STYLES.concat([{ id: "custom", label: "My own wording" }]).forEach(function (s) {
+      box.appendChild(h("button", { class: "chip", type: "button", "aria-pressed": String(chosenStyle === s.id), text: s.label, onclick: function () {
+        if (chosenStyle === "custom") state.customDraft = $("tTemplate").value;
+        chosenStyle = s.id; greetingDirty = true;
+        $("tTemplate").value = s.id === "custom" ? (state.customDraft || settings().custom || STYLES[0].text) : s.text;
+        renderStyleChips();
+      } }));
+    });
+  }
   function renderGreeting() {
     if (greetingDirty) return;
-    var s = settings();
-    $("tTemplate").value = s.template; $("tSign").value = s.sign; $("tLink").value = s.link;
+    var s = settings(); chosenStyle = s.style;
+    $("tTemplate").value = styleText(s.style); $("tSign").value = s.sign; $("tLink").value = s.link;
+    renderStyleChips();
   }
   $("tSave").addEventListener("click", function () {
-    var st = $("tStatus");
-    var link = $("tLink").value.trim();
+    var st = $("tStatus"), link = $("tLink").value.trim();
     if (link && !/^https:\/\//.test(link)) { setStatus(st, "The page link should start with https://", "bad"); return; }
-    var rec = { template: $("tTemplate").value.slice(0, 2000), sign: $("tSign").value.trim().slice(0, 120), link: link.slice(0, 500), updated: Date.now() };
+    var rec = { style: chosenStyle, custom: chosenStyle === "custom" ? $("tTemplate").value.slice(0, 3000) : (settings().custom || state.customDraft || ""),
+      sign: $("tSign").value.trim().slice(0, 200) || DEFAULT_SIGN, link: link.slice(0, 500), updated: Date.now() };
     $("tSave").disabled = true;
     state.db.doc("settings/main").set(rec).then(function () { greetingDirty = false; setStatus(st, "Greeting saved.", "ok"); },
       function (err) { setStatus(st, "Couldn't save: " + ((err && err.message) || "try again"), "bad"); })
