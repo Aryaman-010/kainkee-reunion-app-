@@ -503,6 +503,39 @@
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4800);
   }
 
+  // Saves a reply straight into the guest list when this viewer is allowed to write it (the organiser, or an
+  // editor). Guests who open a shared link can't write to the page, so their reply goes on WhatsApp instead.
+  function saveDirect(invite, r) {
+    if (!window.claude || !window.claude.use) return Promise.resolve(false);
+    return Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
+      var db = res[0], user = res[1];
+      if (!db || !user) return false;
+      return Promise.all([user.isOwner().catch(function () { return false; }), user.canEdit().catch(function () { return false; })]).then(function (p) {
+        if (!p[0] && !p[1]) return false;
+        return db.collection("guests").get().then(function (snap) {
+          var guests = {}; snap.docs.forEach(function (d) { var v = d.data(); if (v && v.id) guests[v.id] = v; });
+          var gid = invite.g && guests[invite.g] ? invite.g : "";
+          if (!gid) {
+            var nm = (r.name || "").trim().toLowerCase();
+            var hit = Object.keys(guests).filter(function (k) { var g = guests[k]; return guestLabel(g).toLowerCase() === nm || (g.name || "").toLowerCase() === nm; });
+            if (hit.length === 1) gid = hit[0];
+          }
+          var writes = [];
+          if (!gid) {
+            gid = invite.g || newId();
+            writes.push(db.doc("guests/" + gid).set({ id: gid, name: (r.name || "Guest").trim().slice(0, 120), rank: "", category: "", phone: "",
+              events: invite.e && invite.e.length ? invite.e : EVENTS.map(function (e) { return e.id; }), added: Date.now(), updated: Date.now(), source: "form" }));
+          }
+          var evMap = {}; if (r.attending === "yes") Object.keys(r.events).forEach(function (k) { if (EVENT_BY_ID[k]) evMap[k] = true; });
+          writes.push(db.doc("rsvps/" + gid).set({ guestId: gid, attending: r.attending, events: evMap, people: r.attending === "yes" ? (r.people || 1) : 0,
+            room: r.attending === "yes" && !!r.room, transport: r.attending === "yes" && !!r.transport, arrival: (r.arrival || "").trim().slice(0, 200), food: r.food || "",
+            wellbeing: (r.wellbeing || "").slice(0, 800), note: (r.note || "").slice(0, 600), updated: Date.now(), source: "form" }));
+          return Promise.all(writes).then(function () { return true; });
+        });
+      });
+    }).catch(function () { return false; });
+  }
+
   function showRsvp(invite) {
     showView("rsvp");
     invite = invite || { g: "", n: "", e: null };
@@ -579,17 +612,19 @@
         st.appendChild(h("div", { class: "field" }, [h("label", { for: "rNote", text: "Anything else we should know (optional)" }), nt]));
         st.appendChild(nav(r.attending === "yes" ? 2 : 0, "Send my reply on WhatsApp", function () {
           r.wellbeing = wb.value.trim().slice(0, 800); r.note = nt.value.trim().slice(0, 600);
-          go(4); confetti();
-          try { window.open(waLink("", replyText(invite.g, r)), "_blank", "noopener"); } catch (e) {}
+          r.savedDirect = "trying"; go(4); confetti();
+          saveDirect(invite, r).then(function (ok) { r.savedDirect = ok ? "yes" : "no"; if (steps[at] === "done") render(); });
         }));
       } else {
         var text = replyText(invite.g, r);
         st.appendChild(h("h3", { text: r.attending === "yes" ? "Thank you! We can't wait to see you." : "Thank you for letting us know." }));
-        st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "Your reply is ready to send to the organiser on WhatsApp. If WhatsApp didn't open, copy the text below and paste it into your chat with the organiser." }));
+        if (r.savedDirect === "yes") st.appendChild(h("p", { class: "status ok", style: "margin:0 0 12px", text: "Saved. This reply is on the organiser's dashboard now." }));
+        else if (r.savedDirect === "trying") st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "Saving your reply…" }));
+        else st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "One last step: send your reply to the organiser on WhatsApp. Tap Send on WhatsApp, or copy the text below and paste it into your chat with the organiser." }));
         st.appendChild(h("pre", { class: "msg", text: text }));
         var cs = h("div", { class: "status", role: "status" });
         st.appendChild(h("div", { class: "row" }, [
-          h("a", { class: "btn gold", href: waLink("", text), target: "_blank", rel: "noopener", text: "Open WhatsApp" }),
+          h("a", { class: r.savedDirect === "yes" ? "btn ghost" : "btn gold", href: waLink("", text), target: "_blank", rel: "noopener", text: "Send on WhatsApp" }),
           h("button", { class: "btn ghost", type: "button", text: "Copy reply", onclick: function () { copyText(text, cs); } }),
           h("button", { class: "btn ghost", type: "button", text: "Change my answers", onclick: function () { go(0); } })]));
         st.appendChild(cs);
