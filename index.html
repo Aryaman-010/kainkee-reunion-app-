@@ -301,6 +301,10 @@
 </footer>
 
 <script>
+  // Firebase settings for the stand-alone web version. Left empty, the app keeps its data in Claude.
+  window.KR_FIREBASE = null;
+</script>
+<script>
 (function () {
   "use strict";
 
@@ -355,7 +359,7 @@
   }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
   function setStatus(el, text, kind) { el.textContent = text || ""; el.className = "status" + (kind ? " " + kind : ""); }
-  function newId() { var s = "", a = "abcdefghjkmnpqrstuvwxyz23456789"; for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  function newId() { var s = "", a = "abcdefghjkmnpqrstuvwxyz23456789"; for (var i = 0; i < 10; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
   function digits(p) { return String(p || "").replace(/[^0-9]/g, ""); }
   function b64urlEncode(str) {
     var bytes = new TextEncoder().encode(str), bin = "";
@@ -408,6 +412,29 @@
     return h("div", { class: "stepper", role: "group", "aria-label": label }, [
       h("button", { type: "button", "aria-label": "One fewer", text: "−", onclick: function () { set(value - 1); } }), out,
       h("button", { type: "button", "aria-label": "One more", text: "+", onclick: function () { set(value + 1); } })]);
+  }
+
+  // ---------- Where the data lives: Firebase on the web version, Claude otherwise ----------
+  var FB_CONFIG = window.KR_FIREBASE && window.KR_FIREBASE.projectId ? window.KR_FIREBASE : null;
+  var FB_VERSION = "10.12.2", fbReady = null;
+  function loadScript(src) {
+    return new Promise(function (ok, no) { var el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = function () { no(new Error("couldn't load " + src)); }; document.head.appendChild(el); });
+  }
+  function firebaseInit() {
+    if (!fbReady) {
+      var base = "https://www.gstatic.com/firebasejs/" + FB_VERSION + "/";
+      fbReady = loadScript(base + "firebase-app-compat.js")
+        .then(function () { return Promise.all([loadScript(base + "firebase-auth-compat.js"), loadScript(base + "firebase-firestore-compat.js")]); })
+        .then(function () { if (!window.firebase.apps.length) window.firebase.initializeApp(FB_CONFIG); return window.firebase; });
+      fbReady.catch(function () { fbReady = null; });
+    }
+    return fbReady;
+  }
+  function cleanReply(gid, r) {
+    var evMap = {}; if (r.attending === "yes") Object.keys(r.events || {}).forEach(function (k) { if (EVENT_BY_ID[k]) evMap[k] = true; });
+    return { guestId: gid, attending: r.attending === "yes" ? "yes" : "no", events: evMap, people: r.attending === "yes" ? Math.max(1, Math.min(30, r.people || 1)) : 0,
+      room: r.attending === "yes" && !!r.room, transport: r.attending === "yes" && !!r.transport, arrival: String(r.arrival || "").trim().slice(0, 200), food: r.food || "",
+      wellbeing: String(r.wellbeing || "").slice(0, 800), note: String(r.note || "").slice(0, 600), name: String(r.name || "").trim().slice(0, 120), updated: Date.now(), source: "form" };
   }
 
   // ---------- Countdown ----------
@@ -506,6 +533,14 @@
   // Saves a reply straight into the guest list when this viewer is allowed to write it (the organiser, or an
   // editor). Guests who open a shared link can't write to the page, so their reply goes on WhatsApp instead.
   function saveDirect(invite, r) {
+    if (FB_CONFIG) {
+      // On the web version every guest saves their own reply. A guest who opened the page without a personal link gets a new id,
+      // and the organiser desk adds them to the guest list.
+      if (!invite.g && !r.myId) r.myId = newId();
+      var gid = invite.g || r.myId;
+      return firebaseInit().then(function (fb) { return fb.firestore().doc("rsvps/" + gid).set(cleanReply(gid, r)); })
+        .then(function () { return true; }, function () { return false; });
+    }
     if (!window.claude || !window.claude.use) return Promise.resolve(false);
     return Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
       var db = res[0], user = res[1];
@@ -618,9 +653,9 @@
       } else {
         var text = replyText(invite.g, r);
         st.appendChild(h("h3", { text: r.attending === "yes" ? "Thank you! We can't wait to see you." : "Thank you for letting us know." }));
-        if (r.savedDirect === "yes") st.appendChild(h("p", { class: "status ok", style: "margin:0 0 12px", text: "Saved. This reply is on the organiser's dashboard now." }));
+        if (r.savedDirect === "yes") st.appendChild(h("p", { class: "status ok", style: "margin:0 0 12px", text: FB_CONFIG ? "Your reply has reached the organiser. You can also send it on WhatsApp if you'd like to add a personal word." : "Saved. This reply is on the organiser's dashboard now." }));
         else if (r.savedDirect === "trying") st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "Saving your reply…" }));
-        else st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "One last step: send your reply to the organiser on WhatsApp. Tap Send on WhatsApp, or copy the text below and paste it into your chat with the organiser." }));
+        else st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: (FB_CONFIG ? "Your reply couldn't be saved just now. " : "") + "One last step: send your reply to the organiser on WhatsApp. Tap Send on WhatsApp, or copy the text below and paste it into your chat with the organiser." }));
         st.appendChild(h("pre", { class: "msg", text: text }));
         var cs = h("div", { class: "status", role: "status" });
         st.appendChild(h("div", { class: "row" }, [
@@ -641,7 +676,10 @@
   $("goHome").addEventListener("click", function () { showView("home"); });
   $("homeRsvp").addEventListener("click", function () { showRsvp(readInvite()); });
   $("progLink").addEventListener("click", function (e) { e.preventDefault(); $("programme").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); });
-  $("goDesk").addEventListener("click", function () { showView("desk"); openDesk(); });
+  $("goDesk").addEventListener("click", function () {
+    if (FB_CONFIG && state.user && !$("viewDesk").hidden) { signOutFirebase(); return; }
+    showView("desk"); openDesk();
+  });
 
   // ---------- Organiser desk ----------
   var state = { guests: {}, rsvps: {}, settings: null, db: null, started: false, filter: "all", styleTry: {} };
@@ -650,6 +688,7 @@
     if (state.started) return;
     state.started = true;
     var gateText = $("deskGateText");
+    if (FB_CONFIG) { openDeskFirebase(); return; }
     if (!window.claude || !window.claude.use) { gateText.textContent = "The desk opens inside Claude, signed in as the organiser."; state.started = false; return; }
     Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
       var db = res[0], user = res[1];
@@ -662,14 +701,62 @@
     });
   }
 
+  function openDeskFirebase() {
+    var gate = $("deskGate"), gateText = $("deskGateText");
+    firebaseInit().then(function (fb) {
+      var auth = fb.auth();
+      auth.getRedirectResult().catch(function () {});
+      auth.onAuthStateChanged(function (u) {
+        Array.prototype.forEach.call(gate.querySelectorAll(".gatebtn"), function (b) { b.remove(); });
+        if (!u) {
+          gateText.textContent = "Sign in with the organiser's Google account to open the desk.";
+          var b = h("button", { class: "btn gold gatebtn", type: "button", style: "margin-top:12px", text: "Sign in with Google" });
+          b.addEventListener("click", function () {
+            var provider = new fb.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider).catch(function (err) {
+              if (err && /popup/.test(err.code || "")) auth.signInWithRedirect(provider);
+              else gateText.textContent = "Sign-in didn't finish (" + ((err && err.code) || "try again") + ").";
+            });
+          });
+          gate.appendChild(b); gate.hidden = false; $("deskBody").hidden = true;
+          return;
+        }
+        gateText.textContent = "Opening the desk…";
+        $("goDesk").textContent = "Organiser desk · Sign out";
+        state.db = fb.firestore(); state.user = u; listen(state.db);
+      });
+    }, function () { gateText.textContent = "The desk couldn't load. Check your connection and try again."; state.started = false; });
+  }
+  function signOutFirebase() { return firebaseInit().then(function (fb) { return fb.auth().signOut(); }).then(function () { location.reload(); }); }
+
+  // A reply sent from the form by someone not on the guest list: add them to it, once.
+  var adopted = {};
+  function adoptNewGuests() {
+    if (!state.db) return;
+    Object.keys(state.rsvps).forEach(function (gid) {
+      var r = state.rsvps[gid];
+      if (state.guests[gid] || adopted[gid] || !r.name) return;
+      adopted[gid] = true;
+      state.db.doc("guests/" + gid).set({ id: gid, name: r.name, rank: "", category: "", phone: "", events: EVENTS.map(function (e) { return e.id; }), added: Date.now(), updated: Date.now(), source: "form" })
+        .catch(function () { delete adopted[gid]; });
+    });
+  }
+
   function listen(db) {
     var gateText = $("deskGateText"), got = { g: false, r: false, s: false };
     var timer = setTimeout(function () { if (!(got.g && got.r && got.s)) gateText.textContent = "The guest list is taking a while to load. Check your connection; it will appear here as soon as it arrives."; }, 10000);
     function ready() {
       if (got.g && got.r && got.s && $("deskBody").hidden) { clearTimeout(timer); $("deskGate").hidden = true; $("deskBody").hidden = false; renderGreeting(); }
-      if (!$("deskBody").hidden) renderAll();
+      if (!$("deskBody").hidden) { renderAll(); adoptNewGuests(); }
     }
-    function fail(err) { clearTimeout(timer); gateText.textContent = "The desk couldn't load the guest list (" + ((err && err.message) || "no access") + "). Only the organiser can open it."; }
+    var failed = false;
+    function fail(err) {
+      clearTimeout(timer); if (failed) return; failed = true;
+      if (FB_CONFIG && state.user) {
+        gateText.textContent = "The Google account " + (state.user.email || "you signed in with") + " can't open the guest list. Only the organiser's account can.";
+        $("deskGate").appendChild(h("button", { class: "btn ghost gatebtn", type: "button", style: "margin-top:12px", text: "Sign out", onclick: signOutFirebase }));
+      } else gateText.textContent = "The desk couldn't load the guest list (" + ((err && err.message) || "no access") + "). Only the organiser can open it.";
+    }
     db.collection("guests").onSnapshot(function (snap) {
       var next = {}; snap.docs.forEach(function (d) { var v = d.data(); if (v && v.id) next[v.id] = v; });
       state.guests = next; got.g = true; ready();
@@ -698,7 +785,7 @@
   }
   function settings() {
     var s = state.settings || {};
-    return { style: s.style || "warm", custom: s.custom || "", sign: s.sign || DEFAULT_SIGN, link: s.link || "" };
+    return { style: s.style || "warm", custom: s.custom || "", sign: s.sign || DEFAULT_SIGN, link: s.link || (FB_CONFIG ? location.origin + location.pathname : "") };
   }
   function styleText(id) {
     var s = settings();

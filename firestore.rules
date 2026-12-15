@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the organiser's Google account can read or change the guest list. Put that address below.
+    function isOrganiser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['ORGANISER-GMAIL-ADDRESS'];
+    }
+    // A guest may save only their own reply, in this exact shape.
+    function isGuestReply(id) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['guestId', 'attending', 'events', 'people', 'room', 'transport', 'arrival', 'food', 'wellbeing', 'note', 'name', 'updated', 'source'])
+        && d.guestId == id && id.size() >= 6 && id.size() <= 24
+        && d.attending in ['yes', 'no']
+        && d.events is map && d.events.size() <= 10
+        && d.people is int && d.people >= 0 && d.people <= 30
+        && d.room is bool && d.transport is bool
+        && d.arrival is string && d.arrival.size() <= 200
+        && d.food is string && d.food.size() <= 20
+        && d.wellbeing is string && d.wellbeing.size() <= 800
+        && d.note is string && d.note.size() <= 600
+        && d.name is string && d.name.size() <= 120;
+    }
+    match /guests/{id} { allow read, write: if isOrganiser(); }
+    match /settings/{id} { allow read, write: if isOrganiser(); }
+    match /rsvps/{id} {
+      allow read, delete: if isOrganiser();
+      allow create, update: if isOrganiser() || isGuestReply(id);
+    }
+  }
+}
