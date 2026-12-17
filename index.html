@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,7 +61,7 @@
   .btn:disabled { opacity: .5; cursor: default; }
   .btn:focus-visible, .linkbtn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible, .chip:focus-visible, .pick:focus-within, .choice:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
-  .hero { padding: 56px 0 36px; position: relative; }
+  .hero { padding-top: 56px; padding-bottom: 36px; position: relative; }
   .hero::before { content: ""; position: absolute; inset: -40px -20% auto auto; width: 520px; height: 520px; background: radial-gradient(circle, var(--goldSoft), transparent 65%); pointer-events: none; }
   .eyebrow { color: var(--gold2); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; }
   h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(40px, 8vw, 74px); line-height: 1.04; margin: 14px 0 18px; }
@@ -212,6 +212,7 @@
   .envelope.open .envFlap { transform: rotateX(180deg); z-index: 0; }
   .envelope.open .envLetter { transform: translateY(-46%); }
   .envelope.open { animation: none; }
+  .introStage.opening .iEyebrow { opacity: 0; transition: opacity .3s ease; animation: none; }
   .tapHint { color: #b0a893; font-size: 14px; margin: -6px 0 0; animation: iUp .9s .7s ease both; }
   .intro .btn.gold { background: #d4af37; color: #141008; border-color: #d4af37; box-shadow: 0 10px 30px -10px #d4af37; }
   .intro .btn.big { font-size: 17px; padding: 15px 30px; min-height: 54px; }
@@ -1209,7 +1210,7 @@
   function showIntro(invite) {
     introInvite = invite || { g: "", n: "", e: null };
     var I = $("intro"); I.hidden = false; I.classList.remove("leaving"); document.body.classList.add("introOn");
-    $("introStage").hidden = false; $("introCard").hidden = true; $("envelope").classList.remove("open"); introOpened = false;
+    $("introStage").hidden = false; $("introStage").classList.remove("opening"); $("introCard").hidden = true; $("envelope").classList.remove("open"); introOpened = false;
     var nm = introInvite.n;
     $("introFor").firstChild.nodeValue = nm ? "For " + nm : "For you, with warm regards";
     $("introName").textContent = nm ? "Dear " + nm + "," : "Dear friend of the Battalion,";
@@ -1232,7 +1233,7 @@
   function openEnvelope() {
     if (introOpened) return;
     introOpened = true;
-    $("envelope").classList.add("open");
+    $("envelope").classList.add("open"); $("introStage").classList.add("opening");
     setTimeout(function () {
       $("introStage").hidden = true; $("introCard").hidden = false; $("intro").scrollTop = 0;
       renderCountdown($("countIntro"));
