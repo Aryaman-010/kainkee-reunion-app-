@@ -280,9 +280,9 @@
     <div class="iSeq" id="introSeq">
       <i class="emblem klogo" role="img" aria-label="Battalion crest"></i>
       <div class="jh">Jai Hari</div>
-      <h1 id="introName">Dear friend of the Battalion,</h1>
+      <h1 id="introName">Dear Offr &amp; Ladies,</h1>
       <p class="ln">We hope you and your family are keeping good health and high spirits.</p>
-      <p class="ln">All ranks of the Battalion invite you home for our <b>Raising Day</b> and the <b>Kainlee Reunion</b>.</p>
+      <p class="ln">The Commanding Officer &amp; All Ranks of The Forefirst invite you for our <b>Raising Day</b> and the <b>Kainlee Reunion</b>.</p>
       <div class="big3">01 · 02 · 03<small>January 2027</small></div>
     </div>
     <div class="itl" id="introTimeline"></div>
@@ -1213,7 +1213,7 @@
     $("introStage").hidden = false; $("introStage").classList.remove("opening"); $("introCard").hidden = true; $("envelope").classList.remove("open"); introOpened = false;
     var nm = introInvite.n;
     $("introFor").firstChild.nodeValue = nm ? "For " + nm : "For you, with warm regards";
-    $("introName").textContent = nm ? "Dear " + nm + "," : "Dear friend of the Battalion,";
+    $("introName").textContent = nm ? "Dear " + nm + "," : "Dear Offr & Ladies,";
     var tl = $("introTimeline"); clear(tl);
     var allowed = introInvite.e && introInvite.e.length ? introInvite.e : null;
     DAYS.forEach(function (d) {
