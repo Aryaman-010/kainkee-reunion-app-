@@ -495,6 +495,8 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
+  // Every guest reply goes to the organiser on WhatsApp.
+  var ORGANISER_WA = "919171533770";
   function waLink(phone, text) { return "https://wa.me/" + digits(phone) + "?text=" + encodeURIComponent(text); }
   function copyText(text, statusEl) {
     function fallback() {
@@ -592,18 +594,21 @@
   // ---------- Reply format (sent on WhatsApp, read back on the desk) ----------
   function blankReply() { return { attending: "", events: {}, people: 1, room: false, transport: false, arrival: "", food: "", wellbeing: "", note: "", name: "" }; }
   function replyText(guestId, r) {
-    var lines = ["RSVP · Kainlee Reunion 2027", "Name: " + r.name, ""];
+    var lines = ["RSVP · Kainlee Reunion 2027", ""];
     if (r.attending === "yes") {
-      lines.push("I will attend 🙏", "");
-      lines.push("Events:");
-      EVENTS.forEach(function (e) { if (r.events[e.id]) lines.push("✅ " + e.short); });
-      lines.push("", "People coming: " + r.people);
-      lines.push("Guest room: " + (r.room ? "Needed" : "Not needed"));
-      lines.push("Transport from the unit: " + (r.transport ? "Needed" : "Not needed"));
+      var evs = EVENTS.filter(function (e) { return r.events[e.id]; });
+      lines.push("1. Name of guest: " + r.name);
+      lines.push("2. No of guests: " + r.people);
+      lines.push("3. GR reqd: " + (r.room ? "Yes" : "No"));
+      lines.push("4. Veh reqd: " + (r.transport ? "Yes" : "No"));
+      lines.push("5. Events attending:" + (evs.length ? "" : " None ticked"));
+      evs.forEach(function (e) { lines.push("   ✅ " + e.short); });
+      if (r.arrival || r.food) lines.push("");
       if (r.arrival) lines.push("Arrival: " + r.arrival);
       if (r.food) lines.push("Food: " + FOOD_LABEL[r.food]);
     } else {
-      lines.push("Sorry, I won't be able to attend this time.");
+      lines.push("1. Name of guest: " + r.name);
+      lines.push("Not attending this time.");
     }
     if (r.wellbeing) lines.push("", "How I've been: " + r.wellbeing);
     if (r.note) lines.push("Note: " + r.note);
@@ -770,19 +775,22 @@
         st.appendChild(h("div", { class: "field" }, [h("label", { for: "rNote", text: "Anything else we should know (optional)" }), nt]));
         st.appendChild(nav(r.attending === "yes" ? 2 : 0, "Send my reply on WhatsApp", function () {
           r.wellbeing = wb.value.trim().slice(0, 800); r.note = nt.value.trim().slice(0, 600);
-          r.savedDirect = "trying"; go(4); confetti();
+          r.savedDirect = "trying";
+          // Open WhatsApp with the reply addressed to the organiser, straight from the guest's tap.
+          try { window.open(waLink(ORGANISER_WA, replyText(invite.g, r)), "_blank", "noopener"); } catch (e) {}
+          go(4); confetti();
           saveDirect(invite, r).then(function (ok) { r.savedDirect = ok ? "yes" : "no"; if (steps[at] === "done") render(); });
         }));
       } else {
         var text = replyText(invite.g, r);
         st.appendChild(h("h3", { text: r.attending === "yes" ? "Thank you! We can't wait to see you." : "Thank you for letting us know." }));
-        if (r.savedDirect === "yes") st.appendChild(h("p", { class: "status ok", style: "margin:0 0 12px", text: FB_CONFIG ? "Your reply has reached the organiser. You can also send it on WhatsApp if you'd like to add a personal word." : "Saved. This reply is on the organiser's dashboard now." }));
+        if (r.savedDirect === "yes") st.appendChild(h("p", { class: "status ok", style: "margin:0 0 12px", text: (FB_CONFIG ? "Your reply has reached the organiser's dashboard." : "Saved. This reply is on the organiser's dashboard now.") + " If WhatsApp opened, tap Send there so the organiser gets your message too." }));
         else if (r.savedDirect === "trying") st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: "Saving your reply…" }));
-        else st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: (FB_CONFIG ? "Your reply couldn't be saved just now. " : "") + "One last step: send your reply to the organiser on WhatsApp. Tap Send on WhatsApp, or copy the text below and paste it into your chat with the organiser." }));
+        else st.appendChild(h("p", { class: "muted", style: "margin:0 0 12px", text: (FB_CONFIG ? "Your reply couldn't be saved just now. " : "") + "One last step: WhatsApp should have opened with your reply to the organiser. Tap Send there. If it didn't open, tap Send on WhatsApp below." }));
         st.appendChild(h("pre", { class: "msg", text: text }));
         var cs = h("div", { class: "status", role: "status" });
         st.appendChild(h("div", { class: "row" }, [
-          h("a", { class: r.savedDirect === "yes" ? "btn ghost" : "btn gold", href: waLink("", text), target: "_blank", rel: "noopener", text: "Send on WhatsApp" }),
+          h("a", { class: r.savedDirect === "yes" ? "btn ghost" : "btn gold", href: waLink(ORGANISER_WA, text), target: "_blank", rel: "noopener", text: "Send on WhatsApp" }),
           h("button", { class: "btn ghost", type: "button", text: "Copy reply", onclick: function () { copyText(text, cs); } }),
           h("button", { class: "btn ghost", type: "button", text: "Change my answers", onclick: function () { go(0); } })]));
         st.appendChild(cs);
